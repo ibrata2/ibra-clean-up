@@ -1,0 +1,29 @@
+name: Windows self-test
+# يشغّل البرنامج على ويندوز حقيقي ويمر على كل الأقسام (قراءة فقط، الحذف ممنوع) ويرفع الصور والسجل
+on:
+  workflow_dispatch:
+
+jobs:
+  selftest:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install
+        shell: bash
+        run: npm ci || npm install
+      - name: Self-test
+        shell: pwsh
+        env:
+          SELFTEST_OUT: ${{ github.workspace }}\selftest
+        run: |
+          npx electron scripts/win-selftest.js
+          Get-Content selftest\log.txt -Tail 40
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: selftest
+          path: selftest

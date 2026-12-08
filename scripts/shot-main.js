@@ -75,7 +75,13 @@ app.on('browser-window-created', (_e, win) => {
     const js = (c) => win.webContents.executeJavaScript(c);
     const shot = async (n) => { await wait(700); if (process.env.SHOT_PROMO) { await js(`S.isAdmin=true; renderSidebar(); if (S.view==='installer') renderInstaller();`); await wait(700); } if (process.env.SHOT_PROMO) await js(fs.readFileSync(path.join(__dirname, 'promo-fix.js'), 'utf8') + '(' + JSON.stringify(ROOT) + ')'); if (process.env.SHOT_PROMO) await wait(400); const img = await win.webContents.capturePage(); fs.writeFileSync(path.join(OUT, n + '.png'), img.toPNG()); };
     try {
-      await wait(2500); console.log('TYPES', await js(`[typeof renderSettings, typeof renderInstaller, typeof placeStoreSlider, typeof ask, [...document.scripts].map(x=>x.src.split('/').pop()).join(',')].join(' ')`)); await shot('1-home-slider'); if (process.env.SHOT_V2) {
+      await wait(2500); console.log('TYPES', await js(`[typeof renderSettings, typeof renderInstaller, typeof placeStoreSlider, typeof ask, [...document.scripts].map(x=>x.src.split('/').pop()).join(',')].join(' ')`)); await shot('1-home-slider'); if (process.env.SHOT_SET) {
+        await js(`go('settings')`); await wait(1500); await shot('s1-settings');
+        console.log('SETHTML', await js(`document.querySelector('#v-settings').innerText.slice(0,600)`));
+        for (const sel of ['[data-theme-pick="glass-white"]', '[data-lang-pick=en]', '[data-uact]']) { console.log('CLICK', sel, await js(`(()=>{const e=document.querySelector('${sel.replace(/'/g, "\\'")}'); if(!e) return 'missing'; e.click(); return 'ok '+(e.dataset.uact||'')})()`)); await wait(1500); }
+        await shot('s2-after'); console.log('THEME', await js(`document.documentElement.dataset.theme+' '+S.lang+' '+S.view`));
+        app.quit(); return; }
+      if (process.env.SHOT_V2) {
         console.log('ERR?', await js(`window.__errs||''`));
         await js(`S.isAdmin=true; fullScan()`); await wait(4000); await shot('v2-1-home-full');
         await js(`go('clean')`); await wait(2500); await shot('v2-2-clean');

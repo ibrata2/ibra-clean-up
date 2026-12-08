@@ -19,5 +19,7 @@ contextBridge.exposeInMainWorld('ibra', {
   msiMove: inv('msi:move'), msiDelete: inv('msi:delete'), msiBackups: inv('msi:backups'), msiRestore: inv('msi:restore'), msiPurge: inv('msi:purge'),
   msiExclude: inv('msi:exclude'), msiBackupDir: inv('msi:backupDir'), msiPickBackupDir: inv('msi:pickBackupDir'), msiExport: inv('msi:export'), msiOpenLocation: inv('msi:openLocation'),
   updCheck: inv('update:check'), updDownload: inv('update:download'), updCancel: inv('update:cancel'), updInstall: inv('update:install'), updOpenPage: inv('update:openPage'), onUpdProgress: on('update:progress'),
+  unList: inv('un:list'), unIcons: inv('un:icons'), unRun: inv('un:run'), unExists: inv('un:exists'), unScan: inv('un:scan'), unRemove: inv('un:remove'),
+  unBackups: inv('un:backups'), unRestore: inv('un:restore'), unOpenRecycle: inv('un:openRecycle'), unOpenRegedit: inv('un:openRegedit'), onUnProgress: on('un:progress'),
   history: inv('history:get'), clearHistory: inv('history:clear'),
 });

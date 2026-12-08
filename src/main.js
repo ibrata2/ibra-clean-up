@@ -135,6 +135,8 @@ const send = (ch, data) => { if (win && !win.isDestroyed()) win.webContents.send
 require('./msi')({ ipcMain, send, readJSON, writeJSON, addHistory, ENV, dialog, shell, getWin: () => win });
 // التحديث الداخلي
 require('./updater')({ ipcMain, send });
+// إلغاء تثبيت البرامج من جذورها
+require('./uninstaller')({ ipcMain, send, readJSON, writeJSON, addHistory, ENV, shell, app, protectedRoots, getWin: () => win });
 
 function getWorker() {
   if (worker) return worker;

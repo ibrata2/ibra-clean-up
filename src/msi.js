@@ -19,6 +19,8 @@ const PS_ENUM = String.raw`
 $ErrorActionPreference = 'Stop'
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 function Get-ComProp($o, $n, $a) { return $o.GetType().InvokeMember($n, [System.Reflection.BindingFlags]::GetProperty, $null, $o, $a) }
+# المجموعات (ProductsEx/PatchesEx) نرجعها بالفاصلة حتى PowerShell ما يفككها لمصفوفة
+function Get-ComColl($o, $n, $a) { return ,($o.GetType().InvokeMember($n, [System.Reflection.BindingFlags]::GetProperty, $null, $o, $a)) }
 $r = [ordered]@{ ok = $true; admin = $false; mutex = $false; inProgress = $false; regOk = $true; errors = @(); warnings = @(); products = @(); patches = @(); reg = @() }
 try { $r.admin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator) } catch {}
 try { $m = $null; if ([System.Threading.Mutex]::TryOpenExisting('Global\_MSIExecute', [ref]$m)) { $r.mutex = $true; $m.Dispose() } } catch [System.UnauthorizedAccessException] { $r.mutex = $true } catch {}
@@ -27,7 +29,7 @@ $inst = $null
 try { $inst = New-Object -ComObject WindowsInstaller.Installer } catch { $r.ok = $false; $r.errors += ('COM: ' + $_.Exception.Message) }
 if ($inst) {
   try {
-    $col = Get-ComProp $inst 'ProductsEx' @('', 's-1-1-0', 7)
+    $col = Get-ComColl $inst 'ProductsEx' @('', 's-1-1-0', 7)
     $n = Get-ComProp $col 'Count' $null
     for ($i = 0; $i -lt $n; $i++) {
       $p = Get-ComProp $col 'Item' @($i)
@@ -39,7 +41,7 @@ if ($inst) {
     }
   } catch { $r.ok = $false; $r.errors += ('ProductsEx: ' + $_.Exception.Message) }
   try {
-    $col = Get-ComProp $inst 'PatchesEx' @('', 's-1-1-0', 7, 15)
+    $col = Get-ComColl $inst 'PatchesEx' @('', 's-1-1-0', 7, 15)
     $n = Get-ComProp $col 'Count' $null
     for ($i = 0; $i -lt $n; $i++) {
       $p = Get-ComProp $col 'Item' @($i)

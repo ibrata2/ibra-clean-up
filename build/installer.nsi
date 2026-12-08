@@ -1,4 +1,4 @@
-; IBRA CLEAN UP — ملف التثبيت
+﻿; IBRA CLEAN UP — ملف التثبيت
 ; برمجة وتطوير ابراهيم الخزرجي — IBRAPROGRAM
 Unicode true
 SetCompressor /SOLID lzma
@@ -16,15 +16,16 @@ OutFile "..\dist\IBRA-CLEAN-UP-Setup-${VERSION}.exe"
 InstallDir "$LOCALAPPDATA\Programs\IBRA CLEAN UP"
 InstallDirRegKey HKCU "Software\IbraCleanUp" "InstallDir"
 RequestExecutionLevel user
-BrandingText "IBRAPROGRAM • ibraprogram.netlify.app"
+BrandingText "IBRAPROGRAM - ibraprogram.netlify.app"
 VIProductVersion "${VERSION}.0"
 VIAddVersionKey /LANG=1033 "ProductName" "${APPNAME}"
 VIAddVersionKey /LANG=1033 "CompanyName" "IBRAPROGRAM"
 VIAddVersionKey /LANG=1033 "FileDescription" "${APPNAME} Setup"
 VIAddVersionKey /LANG=1033 "FileVersion" "${VERSION}"
-VIAddVersionKey /LANG=1033 "LegalCopyright" "© IBRAPROGRAM"
+VIAddVersionKey /LANG=1033 "LegalCopyright" "(c) IBRAPROGRAM"
 
 !include "MUI2.nsh"
+!include "LogicLib.nsh"
 !define MUI_ICON "icon.ico"
 !define MUI_UNICON "icon.ico"
 !define MUI_ABORTWARNING
@@ -48,8 +49,35 @@ Function .onInit
   skipLang:
 FunctionEnd
 
-Section "Install"
+; يسكّر البرنامج قبل النسخ. البرنامج يشتغل كمسؤول، فإذا taskkill العادي ما كدر يسكّره نطلب صلاحية (UAC) ونسكّره
+!macro CloseApp
   nsExec::Exec 'taskkill /F /IM "${EXENAME}"'
+  Sleep 800
+  StrCpy $R9 0
+  ${Do}
+    IfFileExists "$INSTDIR\${EXENAME}" 0 closeDone
+    ClearErrors
+    FileOpen $R8 "$INSTDIR\${EXENAME}" a
+    IfErrors 0 closeOk
+    IntOp $R9 $R9 + 1
+    ${If} $R9 = 1
+      ExecShellWait "runas" "$SYSDIR\taskkill.exe" '/F /IM "${EXENAME}"' SW_HIDE
+      Sleep 1200
+    ${ElseIf} $R9 > 6
+      MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "IBRA CLEAN UP is still running. Close it, then press Retry.$\r$\nبرنامج IBRA CLEAN UP بعده شغّال. سكّره واضغط Retry." IDRETRY +2
+      Abort
+      StrCpy $R9 1
+    ${Else}
+      Sleep 700
+    ${EndIf}
+  ${Loop}
+  closeOk:
+  FileClose $R8
+  closeDone:
+!macroend
+
+Section "Install"
+  !insertmacro CloseApp
   SetOutPath "$INSTDIR"
   File /r "..\dist\win-unpacked\*.*"
   WriteUninstaller "$INSTDIR\Uninstall IBRA CLEAN UP.exe"

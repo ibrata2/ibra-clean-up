@@ -28,7 +28,8 @@ VIAddVersionKey /LANG=1033 "LegalCopyright" "© IBRAPROGRAM"
 !define MUI_ICON "icon.ico"
 !define MUI_UNICON "icon.ico"
 !define MUI_ABORTWARNING
-!define MUI_FINISHPAGE_RUN "$INSTDIR\${EXENAME}"
+!define MUI_FINISHPAGE_RUN
+!define MUI_FINISHPAGE_RUN_FUNCTION LaunchApp
 !define MUI_WELCOMEPAGE_TITLE "IBRA CLEAN UP ${VERSION}"
 
 !insertmacro MUI_PAGE_WELCOME
@@ -67,9 +68,14 @@ Section "Install"
   WriteRegDWORD HKCU "${UNKEY}" "NoRepair" 1
   ; تحديث داخلي صامت: نعيد تشغيل البرنامج بعد التنصيب
   IfSilent 0 notSilent
-    Exec '"$INSTDIR\${EXENAME}"'
+    ExecShell "open" '"$INSTDIR\${EXENAME}"'
   notSilent:
 SectionEnd
+
+; البرنامج يطلب صلاحيات المسؤول، فنشغله عبر ExecShell حتى تطلع نافذة UAC
+Function LaunchApp
+  ExecShell "open" '"$INSTDIR\${EXENAME}"'
+FunctionEnd
 
 Section "Uninstall"
   nsExec::Exec 'taskkill /F /IM "${EXENAME}"'

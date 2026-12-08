@@ -237,10 +237,14 @@ const riskChip = (r) => r ? `<span class="chip ${r}">${t(r)}</span>` : '';
 const explainOf = (p) => KB.explain(p, S.env);
 
 // ═════════════ الشريط الجانبي ═════════════
-const NAV = ['home', 'analyzer', 'clean', 'installer', 'large', 'types', 'smart', 'history', 'settings', 'about'];
+const NAV = ['home', 'clean', 'analyzer', 'restore', 'settings', 'about'];
+// صفحات فرعية تنضوي تحت قسم بالقائمة
+const NAV_GROUP = { large: 'analyzer', types: 'analyzer', smart: 'analyzer', installer: 'clean', history: 'restore' };
+const NAV_LABEL = { clean: 'freeSpace', restore: 'restoreCenter' };
 function renderSidebar() {
-  const counts = { large: S.scan ? S.scan.top.length : 0, smart: S.scan ? S.scan.findings.length : 0 };
-  $('#sidebar').innerHTML = NAV.map((v) => `<div class="nav ${S.view === v ? 'active' : ''}" data-nav="${v}">${icon(v)}<span>${t(v)}</span>${counts[v] ? `<span class="count">${counts[v]}</span>` : ''}</div>`).join('') +
+  const counts = {};
+  const cur = NAV_GROUP[S.view] || S.view;
+  $('#sidebar').innerHTML = NAV.map((v) => `<div class="nav ${cur === v ? 'active' : ''}" data-nav="${v}">${icon(v === 'restore' ? 'history' : v)}<span>${t(NAV_LABEL[v] || v)}</span>${counts[v] ? `<span class="count">${counts[v]}</span>` : ''}</div>`).join('') +
     `<div class="side-foot">
       ${S.upd && S.upd.info && S.upd.info.available ? `<button class="btn sm primary" data-upd-banner="1">⬆ ${t('updBanner')} <span class="ltr">${esc(S.upd.info.version)}</span></button>` : ''}
       ${S.isAdmin ? '' : `<button class="btn sm" data-act="admin">${icon('shield')}${t('runAdmin')}</button>`}
@@ -254,7 +258,7 @@ function go(v) {
   S.view = v;
   $$('.view').forEach((el) => el.classList.toggle('active', el.id === 'v-' + v));
   renderSidebar();
-  ({ home: renderHome, analyzer: renderAnalyzer, clean: renderClean, installer: renderInstaller, large: renderLarge, types: renderTypes, smart: renderSmart, history: renderHistory, settings: renderSettings, about: renderAbout })[v]();
+  ({ home: renderHome, analyzer: renderAnalyzer, clean: renderClean, installer: renderInstaller, large: renderLarge, types: renderTypes, smart: renderSmart, history: renderHistory, restore: renderRestore, settings: renderSettings, about: renderAbout })[v]();
   $('#main').scrollTop = 0;
 }
 
@@ -520,8 +524,9 @@ function busy(on, title) {
   if (on) { $('#scanTitle').textContent = title || t('deleting'); $('#scanBytes').textContent = ''; $('#scanCounts').textContent = ''; $('#scanCur').textContent = ''; $('#scanCancel').style.display = 'none'; ov.classList.add('on'); }
   else { ov.classList.remove('on'); $('#scanCancel').style.display = ''; }
 }
-function reportDelete(r) {
+function reportDelete(r, mode) {
   let msg = '✅ ' + t('doneDel', r.deleted, fmt(r.freed));
+  if (mode === 'trash' && r.deleted) msg += `<br><span class="dim">${t('trashNote')}</span> <button class="btn sm primary" data-act="empty-recycle">${t('emptyRecycle')}</button>`;
   if (r.failed) msg += '<br><span style="color:var(--review)">⚠️ ' + t('failed', r.failed) + '</span>' + (r.failures && r.failures[0] ? `<br><span class="dim mono" style="font-size:11px">${esc(r.failures[0].path)} — ${esc(r.failures[0].error)}</span>` : '');
   toast(msg, 6000);
 }
@@ -541,7 +546,7 @@ async function deleteItems(items, opts) {
   busy(true);
   const r = await api.deletePaths({ items: items.map((i) => ({ path: i.path, size: i.size })), mode });
   busy(false);
-  reportDelete(r);
+  reportDelete(r, mode);
   forgetPaths(r.done.map((d) => d.path));
   renderSidebar();
   await refreshDrives();
@@ -616,7 +621,7 @@ function catHTML(c) {
       <div class="desc">${esc(c[S.lang === 'ar' ? 'dar' : 'den'])}</div>
       ${c.prevent ? `<div class="explain review row wrap">${icon('block', 'style="width:18px;height:18px"')}<span class="grow">${esc(c.prevent[S.lang])}</span>
         ${S.prevent[c.id] ? `<span class="chip safe">${t('preventOn')}</span><button class="btn sm" data-act="prevent-undo" data-cat="${c.id}">${t('preventUndo')}</button>` : `<button class="btn sm purple" data-act="prevent" data-cat="${c.id}">${icon('block')}${t('preventDl')}</button>`}</div>` : ''}
-      ${c.special === 'windows-old' ? `<button class="btn" data-act="cleanmgr">${t('useCleanmgr')}</button>` : ''}
+      ${c.special === 'windows-old' && r && r.roots.length ? `<button class="btn danger" data-act="cleanmgr">${icon('trash')}${t('useCleanmgr')}</button>` : ''}
       ${roots.length ? `<div class="muted" style="margin:8px 0 6px;font-weight:700">${t('foundIn')}</div>
         <div class="list">${roots.map((p) => `<div class="li" style="grid-template-columns:minmax(0,1fr) auto"><div class="pth" style="font-size:12px">${esc(p)}</div><button class="btn sm" data-act="open" data-path="${esc(p)}">${icon('open')}${t('open')}</button></div>`).join('')}</div>`
         : r ? `<div class="dim">${t('notFound')}</div>` : ''}
@@ -775,7 +780,7 @@ async function renderSmart() {
 // ═════════════ السجل وحول ═════════════
 async function renderHistory() {
   const h = await api.history();
-  const kindName = { delete: t('kindDelete'), junk: t('kindJunk'), 'junk-items': t('kindItems'), prevent: t('kindPrevent'), 'msi-move': '📦 ' + t('moveBackup'), 'msi-delete': '🔥 ' + t('installer') + ' — ' + t('deletePerm'), 'msi-restore': '♻️ ' + t('restore'), 'msi-purge': t('purge') };
+  const kindName = { 'sys-hibernate': t('sysHiberT'), 'sys-shadows': t('sysShadowT'), 'sys-shadowlimit': t('sysShadowT'), 'sys-winsxs': t('sysWinsxsT'), 'sys-winold': 'Windows.old', 'sys-recycle': t('emptyRecycle'), 'un-run': t('kindUnRun'), 'un-clean': t('kindUnClean'), 'un-restore': '♻️ ' + t('restore'), delete: t('kindDelete'), junk: t('kindJunk'), 'junk-items': t('kindItems'), prevent: t('kindPrevent'), 'msi-move': '📦 ' + t('moveBackup'), 'msi-delete': '🔥 ' + t('installer') + ' — ' + t('deletePerm'), 'msi-restore': '♻️ ' + t('restore'), 'msi-purge': t('purge') };
   $('#v-history').innerHTML = `<div class="row"><div class="grow"><h1>${t('history')}</h1><p class="lead">${t('histLead')}</p></div>${h.length ? `<button class="btn" data-act="clear-hist">${t('clearHist')}</button>` : ''}</div>
     ${h.length ? `<div class="card"><table class="t"><tr><th></th><th></th><th>${t('count')}</th><th>${t('size')}</th><th></th></tr>
     ${h.map((e) => `<tr><td class="ltr dim">${new Date(e.at).toLocaleString('en-GB')}</td><td><b>${kindName[e.kind] || e.kind}</b> ${e.mode ? `<span class="chip admin">${e.mode === 'trash' ? t('modeTrash') : t('modePerm')}</span>` : ''}<div class="pth mono" style="max-width:520px">${esc((e.sample || e.cats || [e.key || '']).join(' • '))}</div></td><td class="ltr">${e.count ?? ''}${e.failed ? ` <span style="color:var(--review)">(-${e.failed})</span>` : ''}</td><td class="ltr gold">${e.freed ? fmt(e.freed) : ''}</td><td></td></tr>`).join('')}</table></div>` : `<div class="empty">${t('noHist')}</div>`}`;
@@ -842,7 +847,7 @@ document.addEventListener('click', async (e) => {
       case 'toggle-missing': S.showMissing = !S.showMissing; return renderClean();
       case 'prevent': { const r = await api.prevent(act.dataset.cat); S.prevent[act.dataset.cat] = r.ok; toast(r.ok ? '✅ ' + t('preventOn') : '⚠️ ' + esc(r.error || '') + ' — ' + t('runAdmin'), 5000); return renderClean(); }
       case 'prevent-undo': { await api.preventUndo(act.dataset.cat); S.prevent[act.dataset.cat] = false; return renderClean(); }
-      case 'cleanmgr': return api.cleanmgr();
+      case 'cleanmgr': return typeof sysWindowsOld === 'function' ? sysWindowsOld() : api.cleanmgr();
       case 'admin': return api.relaunchAdmin();
       case 'lang': S.lang = S.lang === 'ar' ? 'en' : 'ar'; applyLang(); if (typeof storeNode !== 'undefined' && storeNode) { storeNode.remove(); storeNode = null; } api.saveSettings({ lang: S.lang }); return go(S.view);
       case 'clear-hist': await api.clearHistory(); return renderHistory();

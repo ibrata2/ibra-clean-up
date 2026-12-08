@@ -164,7 +164,7 @@ const CATEGORIES = [
     ar: 'كاش Adobe (بريمير، أفتر، فوتوشوب، لايت روم)', en: 'Adobe caches',
     dar: 'Media Cache و Peak Files لبريمير، Disk Cache لأفتر إفكت، ملفات فوتوشوب المؤقتة، كاش Camera Raw — كلها تتولد من جديد لما تفتح المشروع.',
     den: 'Premiere media cache, After Effects disk cache, Photoshop temp, Camera Raw cache — all rebuilt automatically.',
-    paths: ['{R}\\Adobe\\Common\\Media Cache Files', '{R}\\Adobe\\Common\\Media Cache', '{R}\\Adobe\\Common\\Peak Files', '{R}\\Adobe\\Common\\Team Projects Cache', '{L}\\Temp\\Adobe', '{T}\\Photoshop Temp*', '{L}\\Adobe\\CameraRaw\\Cache', '{L}\\Adobe\\CameraRaw\\GPU', '{L}\\Adobe\\*\\Cache', '{L}\\Adobe\\After Effects\\*\\Disk Cache*', '{U}\\Documents\\Adobe\\After Effects*\\Disk Cache*', '{L}\\Temp\\CreativeCloud', '{L}\\Adobe\\OOBE\\opm.db-journal'] },
+    paths: ['{R}\\Adobe\\Common\\Media Cache Files', '{R}\\Adobe\\Common\\Media Cache', '{R}\\Adobe\\Common\\Peak Files', '{R}\\Adobe\\Common\\Team Projects Cache', '{L}\\Adobe\\CameraRaw\\Cache', '{L}\\Adobe\\CameraRaw\\GPU', '{L}\\Adobe\\*\\Cache', '{L}\\Adobe\\After Effects\\*\\Disk Cache*', '{U}\\Documents\\Adobe\\After Effects*\\Disk Cache*', '{L}\\Adobe\\OOBE\\opm.db-journal'] },
   { id: 'adobe-autosave', group: 'media', risk: 'review', mode: 'contents', listDirs: true,
     ar: 'الحفظ التلقائي ومعاينات Adobe', en: 'Adobe auto-saves & previews',
     dar: 'بريمير يحفظ نسخ تلقائية كل كم دقيقة لكل مشروع، وملفات المعاينة (Preview Files) ممكن تكون ضخمة. راجعها — احذف القديمة للمشاريع اللي خلصت.',

@@ -75,7 +75,17 @@ app.on('browser-window-created', (_e, win) => {
     const js = (c) => win.webContents.executeJavaScript(c);
     const shot = async (n) => { await wait(700); if (process.env.SHOT_PROMO) { await js(`S.isAdmin=true; renderSidebar(); if (S.view==='installer') renderInstaller();`); await wait(700); } if (process.env.SHOT_PROMO) await js(fs.readFileSync(path.join(__dirname, 'promo-fix.js'), 'utf8') + '(' + JSON.stringify(ROOT) + ')'); if (process.env.SHOT_PROMO) await wait(400); const img = await win.webContents.capturePage(); fs.writeFileSync(path.join(OUT, n + '.png'), img.toPNG()); };
     try {
-      await wait(2500); console.log('TYPES', await js(`[typeof renderSettings, typeof renderInstaller, typeof placeStoreSlider, typeof ask, [...document.scripts].map(x=>x.src.split('/').pop()).join(',')].join(' ')`)); await shot('1-home-slider'); if (process.env.SHOT_PROMO) {
+      await wait(2500); console.log('TYPES', await js(`[typeof renderSettings, typeof renderInstaller, typeof placeStoreSlider, typeof ask, [...document.scripts].map(x=>x.src.split('/').pop()).join(',')].join(' ')`)); await shot('1-home-slider'); if (process.env.SHOT_V2) {
+        console.log('ERR?', await js(`window.__errs||''`));
+        await js(`S.isAdmin=true; fullScan()`); await wait(4000); await shot('v2-1-home-full');
+        await js(`go('clean')`); await wait(2500); await shot('v2-2-clean');
+        await js(`document.querySelector('#sysPanel').scrollIntoView()`); await wait(300); await shot('v2-3-sys');
+        await js(`go('analyzer')`); await wait(800); await shot('v2-4-analyzer');
+        await js(`go('restore')`); await wait(1200); await shot('v2-5-restore');
+        await js(`S.rc.tab='sys'; renderRestore()`); await wait(800); await shot('v2-6-restore-sys');
+        await js(`S.rc.tab='un'; renderRestore()`); await wait(800); await shot('v2-7-restore-un');
+        await js(`document.querySelector('[data-act=lang]').click()`); await wait(300); await js(`go('home')`); await wait(1200); await shot('v2-8-home-en');
+        app.quit(); return; } if (process.env.SHOT_PROMO) {
         const U2 = JSON.stringify(U);
         await js(`document.querySelector('[data-act=scan-me]').click()`); await wait(3000);
         await js(`(async()=>{ const id = await window.ibra.findPath(${JSON.stringify(path.join(U,'AppData','Roaming'))}); S.sel=null; await openNode(id); document.querySelector('.li[data-dir]').click(); })()`); await wait(1000); await shot('p2-analyzer');

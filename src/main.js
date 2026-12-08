@@ -135,6 +135,8 @@ const send = (ch, data) => { if (win && !win.isDestroyed()) win.webContents.send
 require('./msi')({ ipcMain, send, readJSON, writeJSON, addHistory, ENV, dialog, shell, getWin: () => win });
 // التحديث الداخلي
 require('./updater')({ ipcMain, send });
+// مكونات ويندوز الكبيرة (السبات، WinSxS، نقاط الاستعادة، Windows.old)
+require('./system')({ ipcMain, send, readJSON, writeJSON, addHistory, ENV });
 // إلغاء تثبيت البرامج من جذورها
 require('./uninstaller')({ ipcMain, send, readJSON, writeJSON, addHistory, ENV, shell, app, protectedRoots, getWin: () => win });
 

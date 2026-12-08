@@ -30,6 +30,17 @@ exports.default = async function afterPack(ctx) {
     InternalName: 'ibra-clean-up',
   });
   vi.outputToResourceEntries(res.entries);
+
+  // يشتغل كمسؤول دائماً (السبات، نقاط الاستعادة، DISM، مخلفات التثبيت تحتاج صلاحيات)
+  const man = res.entries.find((e) => e.type === 24);
+  if (man) {
+    const xml = Buffer.from(man.bin).toString('utf8');
+    const fixed = /requestedExecutionLevel/.test(xml)
+      ? xml.replace(/level="[^"]*"/, 'level="requireAdministrator"')
+      : xml.replace('</assembly>', '<trustInfo xmlns="urn:schemas-microsoft-com:asm.v3"><security><requestedPrivileges><requestedExecutionLevel level="requireAdministrator" uiAccess="false"/></requestedPrivileges></security></trustInfo></assembly>');
+    man.bin = Buffer.from(fixed, 'utf8').buffer;
+    console.log('  • IBRA: manifest → requireAdministrator');
+  }
   res.outputResource(exe);
   fs.writeFileSync(exePath, Buffer.from(exe.generate()));
   console.log('  • IBRA: icon + version info set on', path.basename(exePath));

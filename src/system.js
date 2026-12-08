@@ -152,7 +152,7 @@ module.exports = function registerSystem({ ipcMain, send, readJSON, writeJSON, a
     });
   }
   // نعرض تقرير DISM نفسه بلغة ويندوز، بدون أسطر التقدم
-  const tidy = (t) => String(t || '').split(/\r?\n/).map((l) => l.replace(/\[=*\s*[\d.,]*%?\s*=*\]/g, '').trimEnd()).filter((l) => l.trim() && !/^Deployment Image Servicing|^Copyright|^Version:|^Image Version/i.test(l.trim())).join('\n');
+  const tidy = (t) => String(t || '').split(/\r\n|\r|\n/).map((l) => l.replace(/\[[=\s\d.,%]*\]/g, '').trimEnd()).filter((l) => l.trim() && !/^Deployment Image Servicing|^Copyright|^Version:|^Image Version/i.test(l.trim())).join('\n');
   async function winsxsAnalyze() {
     const r = await dism(['/Online', '/Cleanup-Image', '/AnalyzeComponentStore'], 'analyze');
     return { ok: r.ok, report: tidy(r.text), code: r.code };
@@ -172,7 +172,11 @@ module.exports = function registerSystem({ ipcMain, send, readJSON, writeJSON, a
   async function windowsOld() {
     if (fake) { fake.info.winOld = false; saveFake(); return { ok: true, freed: 0 }; }
     const before = await freeC();
-    const key = 'HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\VolumeCaches\\Previous Installations';
+    // أمان: نمسح رقم 0777 من كل فئات أداة التنظيف أولاً، حتى أداة ويندوز تحذف Windows.old بس وما تلمس شي ثاني (مثل مجلد التنزيلات)
+    const root = 'HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\VolumeCaches';
+    const clear = await ps(`$n=0; Get-ChildItem 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\VolumeCaches' | ForEach-Object { if ($null -ne (Get-ItemProperty -Path $_.PSPath -Name StateFlags0777 -ErrorAction SilentlyContinue)) { Remove-ItemProperty -Path $_.PSPath -Name StateFlags0777 -ErrorAction Stop; $n++ } }; @{ok=$true; cleared=$n} | ConvertTo-Json -Compress`, 60000);
+    if (!clear || !clear.ok) return { ok: false, error: 'admin' };
+    const key = root + '\\Previous Installations';
     const set = await run('reg.exe', ['add', key, '/v', 'StateFlags0777', '/t', 'REG_DWORD', '/d', '2', '/f']);
     if (!set.ok) return { ok: false, error: 'admin' };
     await run('cleanmgr.exe', ['/sagerun:777'], 3 * 3600000);

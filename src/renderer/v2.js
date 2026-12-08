@@ -2,13 +2,13 @@
 // برمجة وتطوير ابراهيم الخزرجي — IBRAPROGRAM
 'use strict';
 Object.assign(I18N.ar, {
-  freeSpace: 'تحرير المساحة', restoreCenter: 'مركز الاستعادة', trashNote: 'الملفات بسلة المحذوفات وبعدها تاخذ مساحة.', emptyRecycle: 'تفريغ السلة',
+  freeSpace: 'تحرير المساحة', restoreCenter: 'مركز الاستعادة', trashNote: 'الملفات بسلة المحذوفات وبعدها تاخذ مساحة.', emptyRecycle: 'تفريغ السلة', askEmptyRecycle: 'كل الملفات بسلة المحذوفات راح تنحذف نهائياً وما ترجع.',
   fullScan: 'فحص شامل', fullScanD: 'يفحص كل الأماكن اللي ممكن تفرّغ منها مساحة ويرتبها من الأكبر — وما يحذف شي بدون موافقتك.',
   fullRunning: 'جارِ الفحص الشامل...', fullResult: 'تكدر تفرّغ', fullNone: 'اضغط «فحص شامل» حتى نشوف وين تروح مساحة حاسبتك.', goTo: 'افتح', cleanSafeAll: 'نظّف الآمن كله',
   analyzeUsers: 'حلل مجلد المستخدمين', otherScans: 'تحليل مفصل:', safeOnly: 'آمن', reviewIt: 'راجعه',
   sysT: 'مكونات ويندوز الكبيرة', sysD: 'ملفات النظام نفسه — أكبر مساحة مخفية بالحاسبة. كل إجراء بأدوات مايكروسوفت الرسمية ويرجع من مركز الاستعادة.', sysAdmin: 'هذي الإجراءات تحتاج تشغيل البرنامج كمسؤول.',
   sysHiberT: 'ملف السبات (hiberfil.sys)', sysHiberD: 'ويندوز يحجز ملف بحجم كبير من الرام حتى يكدر يسوي سبات. إذا ما تستخدم السبات، إطفاؤه يفرّغ الملف كله. التصغير يخليه أصغر ويبقي التشغيل السريع.',
-  hiberOff: 'إيقاف السبات', hiberReduced: 'تصغير الملف', hiberOn: 'رجّع السبات', hiberIsOff: 'السبات مطفي', hiberReducedNow: 'مصغّر',
+  hiberOff: 'إيقاف السبات', hiberNA: 'غير متاح بهذا الجهاز', hiberReduced: 'تصغير الملف', hiberOn: 'رجّع السبات', hiberIsOff: 'السبات مطفي', hiberReducedNow: 'مصغّر',
   sysShadowT: 'نقاط استعادة النظام', sysShadowD: (n) => `${n} نقطة استعادة. نحذف القديمة ونبقي آخر وحدة، أو نحدد حد أعلى للمساحة.`, keepNewest: 'خلي آخر نقطة بس', limit5: 'حدّ أعلى 5%', noShadows: 'ما أكو نقاط استعادة',
   sysWinsxsT: 'مخزن مكونات ويندوز (WinSxS)', sysWinsxsD: 'نسخ قديمة من تحديثات ويندوز. التنظيف بأداة DISM الرسمية، ياخذ من 5 لـ 30 دقيقة.', analyze: 'تحليل', cleanNow: 'تنظيف', resetBase: 'تنظيف أعمق (ما تكدر ترجع لتحديثات قديمة)', sizeUnknown: 'يحدده ويندوز',
   sysWorking: 'شغّال... لا تسكر البرنامج', dismReport: 'تقرير ويندوز', freedNow: (s) => `✅ تم — تفرّغت ${s}`, freedZero: '✅ تم. المساحة المحررة تبين بعد إعادة تشغيل الحاسبة بعض الأحيان.',
@@ -23,13 +23,13 @@ Object.assign(I18N.ar, {
   tabFolders: 'المجلدات', tabLarge: 'الملفات الكبيرة', tabTypes: 'أنواع الملفات', tabSmart: 'اقتراحات',
 });
 Object.assign(I18N.en, {
-  freeSpace: 'Free up space', restoreCenter: 'Restore center', trashNote: 'Files in the Recycle Bin still take space.', emptyRecycle: 'Empty Recycle Bin',
+  freeSpace: 'Free up space', restoreCenter: 'Restore center', trashNote: 'Files in the Recycle Bin still take space.', emptyRecycle: 'Empty Recycle Bin', askEmptyRecycle: 'Everything in the Recycle Bin will be deleted permanently.',
   fullScan: 'Full scan', fullScanD: 'Checks every place you can free space from and ranks them by size — nothing is deleted without your approval.',
   fullRunning: 'Running full scan...', fullResult: 'You can free', fullNone: 'Press "Full scan" to see where your disk space goes.', goTo: 'Open', cleanSafeAll: 'Clean all safe items',
   analyzeUsers: 'Analyze Users folder', otherScans: 'Detailed analysis:', safeOnly: 'Safe', reviewIt: 'Review',
   sysT: 'Large Windows components', sysD: 'System files themselves — the biggest hidden space on a PC. Every action uses official Microsoft tools and can be undone from the Restore center.', sysAdmin: 'These actions need the app running as administrator.',
   sysHiberT: 'Hibernation file (hiberfil.sys)', sysHiberD: 'Windows reserves a large file sized from your RAM for hibernation. Turning it off frees it all; reducing keeps Fast Startup.',
-  hiberOff: 'Turn off hibernation', hiberReduced: 'Reduce file', hiberOn: 'Turn hibernation back on', hiberIsOff: 'Hibernation is off', hiberReducedNow: 'Reduced',
+  hiberOff: 'Turn off hibernation', hiberNA: 'Not available on this PC', hiberReduced: 'Reduce file', hiberOn: 'Turn hibernation back on', hiberIsOff: 'Hibernation is off', hiberReducedNow: 'Reduced',
   sysShadowT: 'System restore points', sysShadowD: (n) => `${n} restore point(s). Delete old ones and keep the newest, or set a size limit.`, keepNewest: 'Keep newest only', limit5: 'Limit to 5%', noShadows: 'No restore points',
   sysWinsxsT: 'Component store (WinSxS)', sysWinsxsD: 'Old copies of Windows updates. Cleaned with the official DISM tool; takes 5–30 minutes.', analyze: 'Analyze', cleanNow: 'Clean', resetBase: 'Deeper cleanup (cannot roll back old updates)', sizeUnknown: 'Measured by Windows',
   sysWorking: 'Working... keep the app open', dismReport: 'Windows report', freedNow: (s) => `✅ Done — freed ${s}`, freedZero: '✅ Done. Freed space sometimes shows only after a restart.',
@@ -141,7 +141,9 @@ function sysPanelHTML() {
     <div class="muted" style="font-size:13px;line-height:1.7">${desc}</div>
     <div class="row wrap" style="margin-top:auto">${actions}</div>${extra}</div>`;
   if (!si) return `<div class="card row"><span class="spin"></span><span>${t('loading')}</span></div>`;
-  const hiber = si.hiberEnabled === 0
+  const hiber = si.hiberEnabled == null || si.hiberEnabled < 0
+    ? card(t('sysHiberT'), t('sysHiberD'), '—', `<span class="chip review">${t('hiberNA')}</span>`)
+    : si.hiberEnabled === 0
     ? card(t('sysHiberT'), t('sysHiberD'), '0 B', `<span class="chip safe">${t('hiberIsOff')}</span><button class="btn sm" data-sys="hiber-on" ${dis}>${t('hiberOn')}</button>`, working('hiber'))
     : card(t('sysHiberT'), t('sysHiberD'), fmt(si.hiberSize || 0), `<button class="btn sm danger" data-sys="hiber-off" ${dis}>${t('hiberOff')}</button>${si.hiberType === 1 ? `<span class="chip safe">${t('hiberReducedNow')}</span>` : `<button class="btn sm" data-sys="hiber-reduced" ${dis}>${t('hiberReduced')}</button>`}`, working('hiber'));
   const shadow = card(t('sysShadowT'), si.shadowCount ? t('sysShadowD', si.shadowCount) : t('noShadows'), fmt(si.shadowUsed || 0),
@@ -254,7 +256,7 @@ document.addEventListener('click', async (e) => {
     go('clean');
     return cleanSelected();
   }
-  if ((el = g('[data-act="empty-recycle"]'))) { $('#toast').classList.remove('on'); const r = await api.sysEmptyRecycle(); await refreshDrives(); return toast(r.freed ? t('freedNow', `<b class="ltr gold">${fmt(r.freed)}</b>`) : t('freedZero')); }
+  if ((el = g('[data-act="empty-recycle"]'))) { $('#toast').classList.remove('on'); if (!(await ask({ title: t('emptyRecycle'), body: t('askEmptyRecycle'), ok: t('emptyRecycle'), danger: true }))) return; const r = await api.sysEmptyRecycle(); await refreshDrives(); return toast(r.freed ? t('freedNow', `<b class="ltr gold">${fmt(r.freed)}</b>`) : t('freedZero')); }
   if ((el = g('[data-act="open-recycle"]'))) return api.unOpenRecycle();
   if ((el = g('[data-sys]'))) return sysAction(el.dataset.sys);
   if ((el = g('[data-rctab]'))) { S.rc.tab = el.dataset.rctab; return renderRestore(); }

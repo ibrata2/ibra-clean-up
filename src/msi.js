@@ -18,7 +18,7 @@ const RECENT_MS = process.env.IBRA_MSI_RECENT_MS != null ? Number(process.env.IB
 const PS_ENUM = String.raw`
 $ErrorActionPreference = 'Stop'
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
-function GP($o, $n, $a) { return $o.GetType().InvokeMember($n, [System.Reflection.BindingFlags]::GetProperty, $null, $o, $a) }
+function Get-ComProp($o, $n, $a) { return $o.GetType().InvokeMember($n, [System.Reflection.BindingFlags]::GetProperty, $null, $o, $a) }
 $r = [ordered]@{ ok = $true; admin = $false; mutex = $false; inProgress = $false; regOk = $true; errors = @(); warnings = @(); products = @(); patches = @(); reg = @() }
 try { $r.admin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator) } catch {}
 try { $m = $null; if ([System.Threading.Mutex]::TryOpenExisting('Global\_MSIExecute', [ref]$m)) { $r.mutex = $true; $m.Dispose() } } catch [System.UnauthorizedAccessException] { $r.mutex = $true } catch {}
@@ -27,25 +27,25 @@ $inst = $null
 try { $inst = New-Object -ComObject WindowsInstaller.Installer } catch { $r.ok = $false; $r.errors += ('COM: ' + $_.Exception.Message) }
 if ($inst) {
   try {
-    $col = GP $inst 'ProductsEx' @('', 's-1-1-0', 7)
-    $n = GP $col 'Count' $null
+    $col = Get-ComProp $inst 'ProductsEx' @('', 's-1-1-0', 7)
+    $n = Get-ComProp $col 'Count' $null
     for ($i = 0; $i -lt $n; $i++) {
-      $p = GP $col 'Item' @($i)
-      $o = [ordered]@{ code = (GP $p 'ProductCode' $null); ctx = (GP $p 'Context' $null); sid = ''; name = ''; pkg = ''; err = '' }
-      try { $o.sid = [string](GP $p 'UserSid' $null) } catch {}
-      try { $o.pkg = [string](GP $p 'InstallProperty' @('LocalPackage')) } catch { $o.err = $_.Exception.InnerException.Message }
-      try { $o.name = [string](GP $p 'InstallProperty' @('ProductName')) } catch {}
+      $p = Get-ComProp $col 'Item' @($i)
+      $o = [ordered]@{ code = (Get-ComProp $p 'ProductCode' $null); ctx = (Get-ComProp $p 'Context' $null); sid = ''; name = ''; pkg = ''; err = '' }
+      try { $o.sid = [string](Get-ComProp $p 'UserSid' $null) } catch {}
+      try { $o.pkg = [string](Get-ComProp $p 'InstallProperty' @('LocalPackage')) } catch { $o.err = $_.Exception.InnerException.Message }
+      try { $o.name = [string](Get-ComProp $p 'InstallProperty' @('ProductName')) } catch {}
       $r.products += $o
     }
   } catch { $r.ok = $false; $r.errors += ('ProductsEx: ' + $_.Exception.Message) }
   try {
-    $col = GP $inst 'PatchesEx' @('', 's-1-1-0', 7, 15)
-    $n = GP $col 'Count' $null
+    $col = Get-ComProp $inst 'PatchesEx' @('', 's-1-1-0', 7, 15)
+    $n = Get-ComProp $col 'Count' $null
     for ($i = 0; $i -lt $n; $i++) {
-      $p = GP $col 'Item' @($i)
-      $o = [ordered]@{ code = (GP $p 'PatchCode' $null); product = (GP $p 'ProductCode' $null); ctx = (GP $p 'Context' $null); name = ''; pkg = ''; err = '' }
-      try { $o.pkg = [string](GP $p 'PatchProperty' @('LocalPackage')) } catch { $o.err = $_.Exception.InnerException.Message }
-      try { $o.name = [string](GP $p 'PatchProperty' @('DisplayName')) } catch {}
+      $p = Get-ComProp $col 'Item' @($i)
+      $o = [ordered]@{ code = (Get-ComProp $p 'PatchCode' $null); product = (Get-ComProp $p 'ProductCode' $null); ctx = (Get-ComProp $p 'Context' $null); name = ''; pkg = ''; err = '' }
+      try { $o.pkg = [string](Get-ComProp $p 'PatchProperty' @('LocalPackage')) } catch { $o.err = $_.Exception.InnerException.Message }
+      try { $o.name = [string](Get-ComProp $p 'PatchProperty' @('DisplayName')) } catch {}
       $r.patches += $o
     }
   } catch { $r.ok = $false; $r.errors += ('PatchesEx: ' + $_.Exception.Message) }
@@ -72,14 +72,14 @@ $r | ConvertTo-Json -Depth 5 -Compress
 const PS_SUMMARY = String.raw`
 $ErrorActionPreference = 'Continue'
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
-function GP($o, $n, $a) { return $o.GetType().InvokeMember($n, [System.Reflection.BindingFlags]::GetProperty, $null, $o, $a) }
+function Get-ComProp($o, $n, $a) { return $o.GetType().InvokeMember($n, [System.Reflection.BindingFlags]::GetProperty, $null, $o, $a) }
 $inst = New-Object -ComObject WindowsInstaller.Installer
 $paths = Get-Content -Raw -Encoding UTF8 $env:IBRA_LIST | ConvertFrom-Json
 $out = @{}
 foreach ($p in $paths) {
   try {
-    $si = GP $inst 'SummaryInformation' @($p, 0)
-    $out[$p] = [ordered]@{ title = [string](GP $si 'Property' @(2)); subject = [string](GP $si 'Property' @(3)); author = [string](GP $si 'Property' @(4)) }
+    $si = Get-ComProp $inst 'SummaryInformation' @($p, 0)
+    $out[$p] = [ordered]@{ title = [string](Get-ComProp $si 'Property' @(2)); subject = [string](Get-ComProp $si 'Property' @(3)); author = [string](Get-ComProp $si 'Property' @(4)) }
     [void][Runtime.InteropServices.Marshal]::ReleaseComObject($si)
   } catch { }
 }

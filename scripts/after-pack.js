@@ -34,11 +34,13 @@ exports.default = async function afterPack(ctx) {
   // يشتغل كمسؤول دائماً (السبات، نقاط الاستعادة، DISM، مخلفات التثبيت تحتاج صلاحيات)
   const man = res.entries.find((e) => e.type === 24);
   if (man) {
-    const xml = Buffer.from(man.bin).toString('utf8');
+    const xml = Buffer.from(man.bin).toString('utf8').replace(/\0+$/, '');
     const fixed = /requestedExecutionLevel/.test(xml)
       ? xml.replace(/level="[^"]*"/, 'level="requireAdministrator"')
       : xml.replace('</assembly>', '<trustInfo xmlns="urn:schemas-microsoft-com:asm.v3"><security><requestedPrivileges><requestedExecutionLevel level="requireAdministrator" uiAccess="false"/></requestedPrivileges></security></trustInfo></assembly>');
-    man.bin = Buffer.from(fixed, 'utf8').buffer;
+    const nb = Buffer.from(fixed, 'utf8');
+    man.bin = nb.buffer.slice(nb.byteOffset, nb.byteOffset + nb.length); // نسخة مستقلة (مو مخزن Buffer المشترك)
+    if (!/^\s*(<\?xml|<assembly)/.test(Buffer.from(man.bin).toString('utf8')) || !/requireAdministrator/.test(Buffer.from(man.bin).toString('utf8'))) throw new Error('manifest check failed');
     console.log('  • IBRA: manifest → requireAdministrator');
   }
   res.outputResource(exe);

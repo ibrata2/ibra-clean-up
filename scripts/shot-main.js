@@ -75,7 +75,16 @@ app.on('browser-window-created', (_e, win) => {
     const js = (c) => win.webContents.executeJavaScript(c);
     const shot = async (n) => { await wait(700); if (process.env.SHOT_PROMO) { await js(`S.isAdmin=true; renderSidebar(); if (S.view==='installer') renderInstaller();`); await wait(700); } if (process.env.SHOT_PROMO) await js(fs.readFileSync(path.join(__dirname, 'promo-fix.js'), 'utf8') + '(' + JSON.stringify(ROOT) + ')'); if (process.env.SHOT_PROMO) await wait(400); const img = await win.webContents.capturePage(); fs.writeFileSync(path.join(OUT, n + '.png'), img.toPNG()); };
     try {
-      await wait(2500); console.log('TYPES', await js(`[typeof renderSettings, typeof renderInstaller, typeof placeStoreSlider, typeof ask, [...document.scripts].map(x=>x.src.split('/').pop()).join(',')].join(' ')`)); await shot('1-home-slider'); if (process.env.SHOT_SET) {
+      await wait(2500); console.log('TYPES', await js(`[typeof renderSettings, typeof renderInstaller, typeof placeStoreSlider, typeof ask, [...document.scripts].map(x=>x.src.split('/').pop()).join(',')].join(' ')`)); await shot('1-home-slider'); if (process.env.SHOT_PG) {
+        await js(`S.isAdmin=true; go('programs')`); await wait(2500); await shot('p1-programs');
+        await js(`document.querySelector('[data-pgun*="53f49750"]').click()`); await wait(600); await shot('p2-ask');
+        await js(`document.querySelector('#modal [data-a=yes]').click()`); await wait(3500); await shot('p3-leftovers');
+        await js(`document.querySelector('#main').scrollTop=9999`); await wait(400); await shot('p4-leftovers-bottom');
+        await js(`S.pg.tab='startup'; S.pg.st=null; renderPrograms()`); await wait(1500); await shot('p5-startup');
+        await js(`document.querySelector('[data-stset]').click()`); await wait(1500); await shot('p6-startup-toggled');
+        await js(`document.querySelector('[data-lang-pick=en]') || 0; S.lang='en'; document.documentElement.dir='ltr'; S.pg.tab='list'; S.pg.step=null; S.pg.list=null; go('programs')`); await wait(2000); await shot('p7-en');
+        app.quit(); return; }
+      if (process.env.SHOT_SET) {
         await js(`go('settings')`); await wait(1500); await shot('s1-settings');
         console.log('SETHTML', await js(`document.querySelector('#v-settings').innerText.slice(0,600)`));
         for (const sel of ['[data-theme-pick="glass-white"]', '[data-lang-pick=en]', '[data-uact]']) { console.log('CLICK', sel, await js(`(()=>{const e=document.querySelector('${sel.replace(/'/g, "\\'")}'); if(!e) return 'missing'; e.click(); return 'ok '+(e.dataset.uact||'')})()`)); await wait(1500); }

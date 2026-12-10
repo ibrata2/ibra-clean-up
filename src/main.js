@@ -139,6 +139,8 @@ require('./updater')({ ipcMain, send });
 require('./system')({ ipcMain, send, readJSON, writeJSON, addHistory, ENV });
 // إلغاء تثبيت البرامج من جذورها
 require('./uninstaller')({ ipcMain, send, readJSON, writeJSON, addHistory, ENV, shell, app, protectedRoots, getWin: () => win });
+// بدء التشغيل
+require('./startup')({ ipcMain, addHistory });
 
 function getWorker() {
   if (worker) return worker;

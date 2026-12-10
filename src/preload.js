@@ -20,7 +20,7 @@ contextBridge.exposeInMainWorld('ibra', {
   msiExclude: inv('msi:exclude'), msiBackupDir: inv('msi:backupDir'), msiPickBackupDir: inv('msi:pickBackupDir'), msiExport: inv('msi:export'), msiOpenLocation: inv('msi:openLocation'),
   updCheck: inv('update:check'), updDownload: inv('update:download'), updCancel: inv('update:cancel'), updInstall: inv('update:install'), updOpenPage: inv('update:openPage'), onUpdProgress: on('update:progress'),
   unList: inv('un:list'), unIcons: inv('un:icons'), unRun: inv('un:run'), unExists: inv('un:exists'), unScan: inv('un:scan'), unRemove: inv('un:remove'),
-  unBackups: inv('un:backups'), unRestore: inv('un:restore'), unOpenRecycle: inv('un:openRecycle'), unOpenRegedit: inv('un:openRegedit'), onUnProgress: on('un:progress'),
+  unBackups: inv('un:backups'), unRestore: inv('un:restore'), unOpenRecycle: inv('un:openRecycle'), unOpenRegedit: inv('un:openRegedit'), onUnProgress: on('un:progress'), stList: inv('st:list'), stSet: inv('st:set'),
   sysInfo: inv('sys:info'), sysHibernate: inv('sys:hibernate'), sysShadowsKeepNewest: inv('sys:shadowsKeepNewest'), sysShadowsLimit: inv('sys:shadowsLimit'),
   sysWinsxsAnalyze: inv('sys:winsxsAnalyze'), sysWinsxsCleanup: inv('sys:winsxsCleanup'), sysCancel: inv('sys:cancel'), sysWindowsOld: inv('sys:windowsOld'),
   sysEmptyRecycle: inv('sys:emptyRecycle'), sysChanges: inv('sys:changes'), sysRevert: inv('sys:revert'), onSysProgress: on('sys:progress'),

@@ -216,7 +216,7 @@ const _renderInstaller = renderInstaller;
 renderInstaller = async function () {
   await _renderInstaller();
   const el = $('#v-installer');
-  if (el && !el.querySelector('.backbar')) { const d = document.createElement('div'); d.className = 'backbar'; d.style.marginBottom = '10px'; d.innerHTML = `<button class="btn sm ghost" data-nav="clean">→ ${t('freeSpace')}</button>`; el.prepend(d); }
+  if (el && !el.querySelector('.backbar')) { const d = document.createElement('div'); d.className = 'backbar'; d.style.marginBottom = '10px'; d.innerHTML = `<button class="btn sm ghost" data-nav="clean">${S.lang === 'ar' ? '→' : '←'} ${t('freeSpace')}</button>`; el.prepend(d); }
 };
 
 // ═════════════ مركز الاستعادة ═════════════

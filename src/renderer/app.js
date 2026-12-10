@@ -207,6 +207,8 @@ const IC = {
   about: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
   installer: '<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/>',
   settings: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+  programs: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 17.5h7M17.5 14v7"/>',
+  power: '<path d="M12 3v9"/><path d="M6.3 6.3a8 8 0 1 0 11.4 0"/>',
   restore: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',
   folder: '<path d="M3 6a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/>',
   file: '<path d="M6 2h9l5 5v15H6z"/><path d="M15 2v5h5"/>',
@@ -237,7 +239,7 @@ const riskChip = (r) => r ? `<span class="chip ${r}">${t(r)}</span>` : '';
 const explainOf = (p) => KB.explain(p, S.env);
 
 // ═════════════ الشريط الجانبي ═════════════
-const NAV = ['home', 'clean', 'analyzer', 'restore', 'settings', 'about'];
+const NAV = ['home', 'clean', 'analyzer', 'programs', 'restore', 'settings', 'about'];
 // صفحات فرعية تنضوي تحت قسم بالقائمة
 const NAV_GROUP = { large: 'analyzer', types: 'analyzer', smart: 'analyzer', installer: 'clean', history: 'restore' };
 const NAV_LABEL = { clean: 'freeSpace', restore: 'restoreCenter' };
@@ -258,7 +260,7 @@ function go(v) {
   S.view = v;
   $$('.view').forEach((el) => el.classList.toggle('active', el.id === 'v-' + v));
   renderSidebar();
-  ({ home: renderHome, analyzer: renderAnalyzer, clean: renderClean, installer: renderInstaller, large: renderLarge, types: renderTypes, smart: renderSmart, history: renderHistory, restore: renderRestore, settings: renderSettings, about: renderAbout })[v]();
+  ({ home: renderHome, analyzer: renderAnalyzer, clean: renderClean, installer: renderInstaller, large: renderLarge, types: renderTypes, smart: renderSmart, history: renderHistory, restore: renderRestore, programs: renderPrograms, settings: renderSettings, about: renderAbout })[v]();
   $('#main').scrollTop = 0;
 }
 
@@ -780,7 +782,7 @@ async function renderSmart() {
 // ═════════════ السجل وحول ═════════════
 async function renderHistory() {
   const h = await api.history();
-  const kindName = { 'sys-hibernate': t('sysHiberT'), 'sys-shadows': t('sysShadowT'), 'sys-shadowlimit': t('sysShadowT'), 'sys-winsxs': t('sysWinsxsT'), 'sys-winold': 'Windows.old', 'sys-recycle': t('emptyRecycle'), 'un-run': t('kindUnRun'), 'un-clean': t('kindUnClean'), 'un-restore': '♻️ ' + t('restore'), delete: t('kindDelete'), junk: t('kindJunk'), 'junk-items': t('kindItems'), prevent: t('kindPrevent'), 'msi-move': '📦 ' + t('moveBackup'), 'msi-delete': '🔥 ' + t('installer') + ' — ' + t('deletePerm'), 'msi-restore': '♻️ ' + t('restore'), 'msi-purge': t('purge') };
+  const kindName = { 'sys-hibernate': t('sysHiberT'), 'sys-shadows': t('sysShadowT'), 'sys-shadowlimit': t('sysShadowT'), 'sys-winsxs': t('sysWinsxsT'), 'sys-winold': 'Windows.old', 'sys-recycle': t('emptyRecycle'), 'un-run': t('kindUnRun'), 'un-clean': t('kindUnClean'), 'un-restore': '♻️ ' + t('restore'), 'st-off': t('kindStOff'), 'st-on': t('kindStOn'), delete: t('kindDelete'), junk: t('kindJunk'), 'junk-items': t('kindItems'), prevent: t('kindPrevent'), 'msi-move': '📦 ' + t('moveBackup'), 'msi-delete': '🔥 ' + t('installer') + ' — ' + t('deletePerm'), 'msi-restore': '♻️ ' + t('restore'), 'msi-purge': t('purge') };
   $('#v-history').innerHTML = `<div class="row"><div class="grow"><h1>${t('history')}</h1><p class="lead">${t('histLead')}</p></div>${h.length ? `<button class="btn" data-act="clear-hist">${t('clearHist')}</button>` : ''}</div>
     ${h.length ? `<div class="card"><table class="t"><tr><th></th><th></th><th>${t('count')}</th><th>${t('size')}</th><th></th></tr>
     ${h.map((e) => `<tr><td class="ltr dim">${new Date(e.at).toLocaleString('en-GB')}</td><td><b>${kindName[e.kind] || e.kind}</b> ${e.mode ? `<span class="chip admin">${e.mode === 'trash' ? t('modeTrash') : t('modePerm')}</span>` : ''}<div class="pth mono" style="max-width:520px">${esc((e.sample || e.cats || [e.key || '']).join(' • '))}</div></td><td class="ltr">${e.count ?? ''}${e.failed ? ` <span style="color:var(--review)">(-${e.failed})</span>` : ''}</td><td class="ltr gold">${e.freed ? fmt(e.freed) : ''}</td><td></td></tr>`).join('')}</table></div>` : `<div class="empty">${t('noHist')}</div>`}`;

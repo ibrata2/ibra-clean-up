@@ -1,0 +1,160 @@
+IPC app:info 52ms {"env":{"U":"C:\\Users\\runneradmin","L":"C:\\Users\\runneradmin\\AppData\\Local","R":"C:\\Users\\runneradmin\\AppData\\Roaming","T":"C:\\Users\\RUNNER~1\\AppData\\Local\\Temp","W":"C:\\Windows","P":"C:\\ProgramData","SYS":"C:","USERS":"C:\\Users"},"version":"2.1.2","isAdmin":true,"platform":"win32","settings":{"lang":"ar"},"supportsGlass":true,"theme":{"key":"glass-red","glassOn":true,"supportsGlass":true}}
+IPC drives:list 1ms [{"drive":"C:\\","total":160939618304,"free":28411457536,"used":132528160768},{"drive":"D:\\","total":236205371392,"free":235482644480,"used":722726912}]
+STATE {"lang":"ar","admin":true,"view":"home","drives":[{"drive":"C:\\","total":160939618304,"free":28411457536,"used":132528160768},{"drive":"D:\\","total":236205371392,"free":235482644480,"used":722726912}],"theme":"glass-red"}
+IPC update:check 118ms {"ok":true,"current":"2.1.2","version":"v1.1.1","available":false,"url":"https://gofile.io/d/sTN4IPff","page":"https://ibraprogram.netlify.app/app/ibra-clean-up","notes":"## IBRA CLEAN UP 1.1.1 — آخر إصدار\r\n\r\n### الجديد\r\n- شريط العنوان صار بنفس الاتجاه بالعربي والإنكليزي: الأيقونة واسم البرنامج يسار، وأزرار التصغير والتكبير والخروج يمين.\r\n\r\n### التثبيت\r\n1. حمّل `IBRA-CLEAN-UP-Setup-1.1.1.exe` وشغّله.\r\n2. إذا طلع تحذير SmartScreen اضغط \"مزيد من المعلومات\" ثم \"تشغيل على أي حال\".\r\n3. التحديثات القادمة تكدر تنصبها من داخل البرنامج (الإعدادات ← تحديث البرنامج).\r\n\n**الملف:** `IBRA-CLEAN-UP-Setup-1.1.1.exe` — 81 MB — ويندوز 10/11 (64-bit)\n\n**SHA-256:** `2cfdc2c386e1c59a9f16…(828)
+STEP full-scan
+IPC junk:defs 1ms {"groups":[{"id":"auto","ar":"تحميلات تلقائية بدون علمك","en":"Silent auto-downloads"},{"id":"windows","ar":"ويندوز","en":"Windows"},{"id":"browsers","ar":"المتصفحات","en":"Browsers"},{"id":"apps","ar":"البرامج","en":"Apps"},{"id":"media","ar":"المونتاج والتصميم","en":"Video & Design"},{"id":"dev","ar":"البرمجة","en":"Developer"},{"id":"review","ar":"تحتاج مراجعة","en":"Needs review"}],"categories":[{"id":"chrome-ai","group":"auto","risk":"review","mode":"contents","autoDownload":true,"ar":"نموذج الذكاء الاصطناعي حق كروم (Gemini Nano)","en":"Chrome on-device AI model (Gemini Nano)","dar":"كروم يحمل نموذج ذكاء اصطناعي (حوالي 2-4 جيكا) بدون ما يسألك، يستخدمه لميزات \"ساعدني بالكتابة\" وكشف الا…(31471)
+RESULT full-scan started
+IPC junk:scan 444ms {"ok":true,"results":{"chrome-ai":{"type":"junk-result","id":"chrome-ai","size":0,"count":0,"errors":0,"roots":[],"top":[],"items":[]},"edge-ai":{"type":"junk-result","id":"edge-ai","size":0,"count":0,"errors":0,"roots":[],"top":[],"items":[]},"itunes-backup":{"type":"junk-result","id":"itunes-backup","size":0,"count":0,"errors":0,"roots":[],"top":[],"items":[]},"itunes-ipsw":{"type":"junk-result","id":"itunes-ipsw","size":0,"count":0,"errors":0,"roots":[],"top":[],"items":[]},"apple-misc":{"type":"junk-result","id":"apple-misc","size":0,"count":0,"errors":0,"roots":[],"top":[],"items":[]},"3utools":{"type":"junk-result","id":"3utools","size":0,"count":0,"errors":0,"roots":[],"top":[],"items…(63968)
+IPC sys:info 4057ms {"ok":true,"hiberSize":0,"hiberEnabled":-1,"hiberType":-1,"shadowUsed":0,"shadowMax":0,"shadowAlloc":0,"shadowCount":0,"shadowNewest":"","volSize":160939618304,"winOld":false}
+IPC msi:scan 7638ms {"ok":true,"at":1796913907430,"elapsed":7637,"dir":"C:\\Windows\\Installer","complete":true,"reasons":[],"admin":true,"errors":[],"products":411,"patches":0,"regEntries":411,"items":[{"path":"C:\\Windows\\Installer\\$PatchCache$","name":"$PatchCache$","ext":"","isDir":true,"size":23142440,"created":1795991396628.0967,"modified":1795991396628.445,"cat":"excluded","reason":"exclDir","product":"","sources":[],"count":94,"author":""},{"path":"C:\\Windows\\Installer\\10bda.msi","name":"10bda.msi","ext":".msi","isDir":false,"size":1368064,"created":1795991088793.9587,"modified":1795991088793.9587,"cat":"used","reason":"usedApi","product":"Microsoft Visual Studio Setup Configuration","sources":["ap…(292541)
+IPC drives:list 1ms [{"drive":"C:\\","total":160939618304,"free":28409786368,"used":132529831936},{"drive":"D:\\","total":236205371392,"free":235482234880,"used":723136512}]
+FULL [["مخلفات تثبيت البرامج (Windows Installer)",642764800,false],["ويندوز",641768967,true],["البرمجة",115028145,true],["المتصفحات",557472,true],["سلة المحذوفات",387,false]]
+STEP clean
+RESULT clean ok
+SYSINFO {"ok":true,"hiberSize":0,"hiberEnabled":-1,"hiberType":-1,"shadowUsed":0,"shadowMax":0,"shadowAlloc":0,"shadowCount":0,"shadowNewest":"","volSize":160939618304,"winOld":false}
+STEP sys-panel
+RESULT sys-panel true
+STEP hiber-off-click
+RESULT hiber-off-click no button
+STEP hiber-off-confirm
+RESULT hiber-off-confirm no modal
+STEP winsxs-analyze
+RESULT winsxs-analyze clicked
+IPC sys:winsxsAnalyze 100727ms {"ok":true,"report":"Component Store (WinSxS) information:\nWindows Explorer Reported Size of Component Store : 6.34 GB\nActual Size of Component Store : 6.25 GB\n    Shared with Windows : 3.51 GB\n    Backups and Disabled Features : 2.73 GB\n    Cache and Temporary Data :  0 bytes\nDate of Last Cleanup : 2026-11-30 01:32:18\nNumber of Reclaimable Packages : 2\nComponent Store Cleanup Recommended : Yes\nThe operation completed successfully.","code":0}
+DISM Component Store (WinSxS) information:
+Windows Explorer Reported Size of Component Store : 6.34 GB
+Actual Size of Component Store : 6.25 GB
+    Shared with Windows : 3.51 GB
+    Backups and Disabled Features : 2.73 GB
+    Cache and Temporary Data :  0 bytes
+Date of Last Cleanup : 2026-11-30 01:32:18
+Number of Reclaimable Packages : 2
+Component Store Cleanup Recommended : Yes
+The operation completed successfully.
+STEP installer
+IPC msi:backupDir 0ms {"dir":"D:\\IBRA Installer Backup","isDefault":true}
+RESULT installer ok
+STEP installer-scan
+RESULT installer-scan clicked
+IPC msi:scan 2479ms {"ok":true,"at":1796914029957,"elapsed":2478,"dir":"C:\\Windows\\Installer","complete":true,"reasons":[],"admin":true,"errors":[],"products":411,"patches":0,"regEntries":411,"items":[{"path":"C:\\Windows\\Installer\\$PatchCache$","name":"$PatchCache$","ext":"","isDir":true,"size":23142440,"created":1795991396628.0967,"modified":1795991396628.445,"cat":"excluded","reason":"exclDir","product":"","sources":[],"count":94,"author":""},{"path":"C:\\Windows\\Installer\\10bda.msi","name":"10bda.msi","ext":".msi","isDir":false,"size":1368064,"created":1795991088793.9587,"modified":1795991088793.9587,"cat":"used","reason":"usedApi","product":"Microsoft Visual Studio Setup Configuration","sources":["ap…(292541)
+STEP analyzer
+RESULT analyzer ok
+STEP large
+RESULT large ok
+STEP types
+RESULT types ok
+STEP smart
+RESULT smart ok
+STEP restore-history
+IPC history:get 0ms []
+IPC history:get 0ms []
+RESULT restore-history ok
+STEP restore-sys
+IPC history:get 0ms []
+IPC sys:changes 0ms []
+RESULT restore-sys ok
+STEP restore-msi
+IPC sys:changes 1ms []
+IPC msi:backups 1ms {"root":"D:\\IBRA Installer Backup","sessions":[]}
+RESULT restore-msi ok
+STEP restore-un
+IPC msi:backups 1ms {"root":"D:\\IBRA Installer Backup","sessions":[]}
+IPC un:backups 1ms {"root":"C:\\Users\\runneradmin\\AppData\\Roaming\\Electron\\uninstall-backups","sessions":[]}
+RESULT restore-un ok
+STEP programs
+RESULT programs ok
+IPC un:list 2059ms {"ok":true,"admin":true,"programs":[{"key":"HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip","keyName":"7-Zip","scope":"x64","name":"7-Zip 26.06 (x64)","version":"26.06","publisher":"Igor Pavlov","location":"C:\\Program Files\\7-Zip\\","uninstall":"\"C:\\Program Files\\7-Zip\\Uninstall.exe\"","quiet":"\"C:\\Program Files\\7-Zip\\Uninstall.exe\" /S","icon":"C:\\Program Files\\7-Zip\\7zFM.exe","size":"5761","date":"","msi":false,"noRemove":false,"type":"win32","id":"hklm\\software\\microsoft\\windows\\currentversion\\uninstall\\7-zip","sizeBytes":5899264,"dirs":["C:\\Program Files\\7-Zip"],"canUninstall":true},{"key":"HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uni…(45209)
+IPC un:icons 1710ms {"hklm\\software\\microsoft\\windows\\currentversion\\uninstall\\7-zip":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAnElEQVRYhe2W4QrAIAiEz9H7v3L7FURYqeUM1v0aY3bnZ42Aq7+LAOTIAE+kOQCk8pDztyCICDiBQHiAxL0seDSyjjCcQHgAdgRFEqyWcdU6m0CvuxGZERGuTk2gXmQVP2YELOZtl7OQYgKWzuvvemNz24QSc7cAUnOXABpzlwBaiU+B5ci1NVv+A7vFEli5HWlrwwmEB7jX8qtwvQWiMjroxBSrAAAAAElFTkSuQmCC","hklm\\software\\microsoft\\windows\\currentversion\\uninstall\\git_is1":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAH5klEQVRYhZ2Xa2xUxxXH/2fmPna9Xl4ppbwaqogqxU0aVCqllVBsQloVpYBTrUttQmigBkxBJQkVVVgYr0GiCnkpNRKYIiiYh/dDCERKS0O9KVApn6JATUmqJKgURMrLj33dvTNz+sE2YDAP90hXul/u/P73f86ZOQMMMTiRkADAyWQ…(46963)
+PROGRAMS 63 [["7-Zip 26.06 (x64)","win32",5899264,true],["AWS Command Line Interface v2","win32",210296832,true],["AWS SAM Command Line Interface","win32",367247360,true],["Azure Cosmos DB Emulator","win32",2701571072,true],["CMake","win32",170839040,true],["Git","win32",358980608,true],["GitHub CLI","win32",42079232,true],["Google Chrome","win32",544659456,true]]
+ICONS 27
+STEP programs-measure
+RESULT programs-measure clicked
+IPC un:measure 198441ms {"ok":true}
+MEASURED [["Visual Studio Enterprise 2026",32159622930,{"C:":32159622930}],["Rtools 4.5 (6768-6492)",3306083813,{"C:":3306083813}],["Azure Cosmos DB Emulator",2694695933,{"C:":2694695933}],["LLVM",2544802006,{"C:":2544802006}],["Miniconda3 py314_26.9.4-1 (Python 3.14.10 64-bit)",1743742389,{"C:":1743742389}],["Microsoft Edge WebView2 Runtime",1207090429,{"C:":1207090429}],["PostgreSQL 17 ",1060196099,{"C:":1060196099}],["Strawberry Perl (64-bit)",1027883841,{"C:":1027883841}],["OpenSSL 3.6.5 (64-bit)",877642675,{"C:":877642675}],["Unity Hub 3.22.6",667555168,{"C:":667555168}]]
+STEP programs-details
+RESULT programs-details Google Chrome
+IPC un:details 5253ms {"ok":true,"folders":[{"path":"C:\\Program Files\\Google\\Chrome","size":544665950,"files":273,"drive":"C:","reason":"publisherSub","confidence":"high","blocked":null,"counted":false},{"path":"C:\\Program Files\\Google","size":544665950,"files":273,"drive":"C:","reason":"publisherOnlyThis","confidence":"medium","blocked":null,"counted":true},{"path":"C:\\Users\\runneradmin\\AppData\\Local\\Google\\Chrome","size":0,"files":0,"drive":"C:","reason":"publisherSub","confidence":"high","blocked":null,"counted":false},{"path":"C:\\Users\\runneradmin\\AppData\\Local\\Google","size":0,"files":0,"drive":"C:","reason":"publisherOnlyThis","confidence":"medium","blocked":null,"counted":true}],"total":544…(778)
+DETAILS {"total":544665950,"drives":{"C:":544665950},"folders":[["C:\\Program Files\\Google\\Chrome",544665950,false],["C:\\Program Files\\Google",544665950,true],["C:\\Users\\runneradmin\\AppData\\Local\\Google\\Chrome",0,false],["C:\\Users\\runneradmin\\AppData\\Local\\Google",0,true]]}
+STEP programs-force-scan
+IPC un:scan 2743ms {"ok":true,"program":{"key":"HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip","keyName":"7-Zip","scope":"x64","name":"7-Zip 26.06 (x64)","version":"26.06","publisher":"Igor Pavlov","location":"C:\\Program Files\\7-Zip\\","uninstall":"\"C:\\Program Files\\7-Zip\\Uninstall.exe\"","quiet":"\"C:\\Program Files\\7-Zip\\Uninstall.exe\" /S","icon":"C:\\Program Files\\7-Zip\\7zFM.exe","size":"5761","date":"","msi":false,"noRemove":false,"type":"win32","id":"hklm\\software\\microsoft\\windows\\currentversion\\uninstall\\7-zip","sizeBytes":5899264,"dirs":["C:\\Program Files\\7-Zip"],"canUninstall":true},"items":[{"kind":"regkey","path":"HKLM\\SOFTWARE\\7-Zip","keys":0,"vals":2,"co…(2088)
+RESULT programs-force-scan 7-Zip 26.06 (x64) items=7 ok=true 
+LEFTOVERS [["regkey","high","nameMatch","","HKLM\\SOFTWARE\\7-Zip",""],["regkey","high","uninstallKey","","HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip",""],["regkey","high","appPath","","HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\App Paths\\7zFM.exe",""],["shortcut","high","shortcutTarget","","C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip File Manager.lnk",""],["shortcut","high","shortcutTarget","","C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip\\7-Zip Help.lnk",""],["folder","high","installDir","","C:\\Program Files\\7-Zip",""],["folder","high","startMenuFolder","","C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\7-Zip",""]]
+STEP startup
+IPC st:list 346ms {"ok":true,"items":[{"source":"run","hive":"HKLM","sub":"Run","scope":"machine","location":"HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run","name":"AzureArcSetup","command":"C:\\Windows\\AzureArcSetup\\Systray\\AzureArcSysTray.exe","file":"C:\\Windows\\AzureArcSetup\\Systray\\AzureArcSysTray.exe","exists":true,"company":"","desc":"","enabled":true,"id":"hklm|run|hklm\\software\\microsoft\\windows\\currentversion\\run|azurearcsetup","broken":false},{"source":"run","hive":"HKLM","sub":"Run","scope":"machine","location":"HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run","name":"SecurityHealth","command":"C:\\Windows\\system32\\SecurityHealthSystray.exe","file":"C:\\Windows\\syst…(1787)
+RESULT startup {"ok":true,"items":[{"source":"run","hive":"HKLM","sub":"Run","scope":"machine","location":"HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run","name":"AzureArcSetup","command":"C:\\Windows\\AzureArcSetup\\Systray\\AzureArcSysTray.exe","file":"C:\\Windows\\AzureArcSetup\\Systray\\AzureArcSysTray.exe","exists":true,"company":"","desc":"","enabled":true,"id":"hklm|run|hklm\\software\\microsoft\\windows\\currentversion\\run|azurearcsetup","broken":false},{"source":"run","hive":"HKLM","sub":"Run","scope":"machine","location":"HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run","name":"SecurityHealth","command":"C:\\Windows\\system32\\SecurityHealthSystray.exe","file":"C:\\Windows\\system32\\SecurityHealthSystray.exe","exists":true,"company":"Microsoft Corporation","desc":"Windows Security notification icon","enabled":true,"id":"hklm|run|hklm\\software\\microsoft\\windows\\currentversion\\run|securityhealth","broken":false},{"source":"folder","hive":"HKLM","sub":"StartupFolder","scope":"machine","location":"C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Startup","name":"Service Fabric Local Cluster Manager.lnk","command":"C:\\Program Files\\Microsoft SDKs\\Service Fabric\\Tools\\ServiceFabricLocalClusterManager\\ServiceFabricLocalClusterManager.exe","file":"C:\\Program Files\\Microsoft SDKs\\Service Fabric\\Tools\\ServiceFabricLocalClusterManager\\ServiceFabricLocalClusterManager.exe","exists":true,"company":"Microsoft","desc":"ServiceFabricLocalClusterManage
+IPC st:list 363ms {"ok":true,"items":[{"source":"run","hive":"HKLM","sub":"Run","scope":"machine","location":"HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run","name":"AzureArcSetup","command":"C:\\Windows\\AzureArcSetup\\Systray\\AzureArcSysTray.exe","file":"C:\\Windows\\AzureArcSetup\\Systray\\AzureArcSysTray.exe","exists":true,"company":"","desc":"","enabled":true,"id":"hklm|run|hklm\\software\\microsoft\\windows\\currentversion\\run|azurearcsetup","broken":false},{"source":"run","hive":"HKLM","sub":"Run","scope":"machine","location":"HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run","name":"SecurityHealth","command":"C:\\Windows\\system32\\SecurityHealthSystray.exe","file":"C:\\Windows\\syst…(1787)
+IPC st:set 611ms {"ok":true}
+IPC st:list 361ms {"ok":true,"items":[{"source":"run","hive":"HKLM","sub":"Run","scope":"machine","location":"HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run","name":"SecurityHealth","command":"C:\\Windows\\system32\\SecurityHealthSystray.exe","file":"C:\\Windows\\system32\\SecurityHealthSystray.exe","exists":true,"company":"Microsoft Corporation","desc":"Windows Security notification icon","enabled":true,"id":"hklm|run|hklm\\software\\microsoft\\windows\\currentversion\\run|securityhealth","broken":false},{"source":"folder","hive":"HKLM","sub":"StartupFolder","scope":"machine","location":"C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Startup","name":"Service Fabric Local Cluster Manager.…(1788)
+IPC st:set 593ms {"ok":true}
+IPC st:list 345ms {"ok":true,"items":[{"source":"run","hive":"HKLM","sub":"Run","scope":"machine","location":"HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run","name":"AzureArcSetup","command":"C:\\Windows\\AzureArcSetup\\Systray\\AzureArcSysTray.exe","file":"C:\\Windows\\AzureArcSetup\\Systray\\AzureArcSysTray.exe","exists":true,"company":"","desc":"","enabled":true,"id":"hklm|run|hklm\\software\\microsoft\\windows\\currentversion\\run|azurearcsetup","broken":false},{"source":"run","hive":"HKLM","sub":"Run","scope":"machine","location":"HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run","name":"SecurityHealth","command":"C:\\Windows\\system32\\SecurityHealthSystray.exe","file":"C:\\Windows\\syst…(1787)
+ST-TOGGLE {"name":"AzureArcSetup","a":{"ok":true},"b":{"ok":true},"afterOff":false,"afterOn":true}
+STEP startup-toggle-blocked
+RESULT startup-toggle-blocked clicked
+IPC st:set 613ms {"ok":true}
+IPC st:list 348ms {"ok":true,"items":[{"source":"run","hive":"HKLM","sub":"Run","scope":"machine","location":"HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run","name":"SecurityHealth","command":"C:\\Windows\\system32\\SecurityHealthSystray.exe","file":"C:\\Windows\\system32\\SecurityHealthSystray.exe","exists":true,"company":"Microsoft Corporation","desc":"Windows Security notification icon","enabled":true,"id":"hklm|run|hklm\\software\\microsoft\\windows\\currentversion\\run|securityhealth","broken":false},{"source":"folder","hive":"HKLM","sub":"StartupFolder","scope":"machine","location":"C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Startup","name":"Service Fabric Local Cluster Manager.…(1788)
+STEP settings
+RESULT settings ok
+SETTINGS-TEXT الإعدادات
+الستايل
+زجاج أحمر وأسود
+زجاج أبيض وأحمر
+زجاج أبيض
+زجاج شفاف
+يبين خلفية سطح المكتب من وراه
+ليلي
+أبيض
+حسب ويندوز
+يتبدل مع وضع ويندوز الفاتح والداكن
+اللغة
+العربية
+RTL
+English
+LTR
+تحديث البرنامج
+الإصدار الحالي
+2.1.2
+التحقق من التحديثات
+عندك آخر إصدار ✓
+النسخ الاحتياطي لمخلفات التثبيت
+D:\IBRA Installer Backup
+تغيير
+
+ننصح تخلي النسخة الاحتياطية 90 يوم على الأقل وتتأكد كل برامجك تشتغل وتتحدث وتنحذف طبيعي قبل ما تحذفها. البرنامج ما يحذفها تلقائياً.
+STEP theme-glass-white-red
+IPC theme:set 5ms {"key":"glass-white-red","glassOn":true,"supportsGlass":true}
+RESULT theme-glass-white-red glass-white-red
+STEP theme-glass-white
+IPC theme:set 1ms {"key":"glass-white","glassOn":true,"supportsGlass":true}
+RESULT theme-glass-white glass-white
+STEP theme-glass-clear
+IPC theme:set 3ms {"key":"glass-clear","glassOn":true,"supportsGlass":true}
+RESULT theme-glass-clear glass-clear
+STEP theme-dark
+IPC theme:set 1ms {"key":"dark","glassOn":false,"supportsGlass":true}
+RESULT theme-dark dark
+STEP theme-light
+IPC theme:set 3ms {"key":"light","glassOn":false,"supportsGlass":true}
+RESULT theme-light light
+STEP theme-system
+IPC theme:set 1ms {"key":"light","glassOn":false,"supportsGlass":true}
+RESULT theme-system light
+STEP theme-glass-red
+IPC theme:set 3ms {"key":"glass-red","glassOn":true,"supportsGlass":true}
+RESULT theme-glass-red glass-red
+STEP lang-en
+IPC settings:save 1ms true
+RESULT lang-en ok
+STEP lang-ar
+IPC settings:save 0ms true
+RESULT lang-ar ok
+STEP update-check
+RESULT update-check clicked
+IPC update:check 1078ms {"ok":true,"current":"2.1.2","version":"v1.1.1","available":false,"url":"https://gofile.io/d/sTN4IPff","page":"https://ibraprogram.netlify.app/app/ibra-clean-up","notes":"## IBRA CLEAN UP 1.1.1 — آخر إصدار\r\n\r\n### الجديد\r\n- شريط العنوان صار بنفس الاتجاه بالعربي والإنكليزي: الأيقونة واسم البرنامج يسار، وأزرار التصغير والتكبير والخروج يمين.\r\n\r\n### التثبيت\r\n1. حمّل `IBRA-CLEAN-UP-Setup-1.1.1.exe` وشغّله.\r\n2. إذا طلع تحذير SmartScreen اضغط \"مزيد من المعلومات\" ثم \"تشغيل على أي حال\".\r\n3. التحديثات القادمة تكدر تنصبها من داخل البرنامج (الإعدادات ← تحديث البرنامج).\r\n\n**الملف:** `IBRA-CLEAN-UP-Setup-1.1.1.exe` — 81 MB — ويندوز 10/11 (64-bit)\n\n**SHA-256:** `2cfdc2c386e1c59a9f16…(828)
+STEP installer-backup-dir
+RESULT installer-backup-dir true
+STEP about
+RESULT about ok
+IPC un:list 700ms {"ok":true,"admin":true,"programs":[{"key":"HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip","keyName":"7-Zip","scope":"x64","name":"7-Zip 26.06 (x64)","version":"26.06","publisher":"Igor Pavlov","location":"C:\\Program Files\\7-Zip\\","uninstall":"\"C:\\Program Files\\7-Zip\\Uninstall.exe\"","quiet":"\"C:\\Program Files\\7-Zip\\Uninstall.exe\" /S","icon":"C:\\Program Files\\7-Zip\\7zFM.exe","size":"5761","date":"","msi":false,"noRemove":false,"type":"win32","id":"hklm\\software\\microsoft\\windows\\currentversion\\uninstall\\7-zip","sizeBytes":5899264,"dirs":["C:\\Program Files\\7-Zip"],"canUninstall":true},{"key":"HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uni…(45209)
+UNLIST-COUNT {"ok":true,"admin":true,"programs":[{"key":"HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\7-Zip","keyName":"7-Zip","scope":"x64","name":"7-Zip 26.06 (x64)","version":"26.06","publisher":"Igor Pavlov","location":"C:\\Program Files\\7-Zip\\","uninstall":"\"C:\\Program Files\\7-Zip\\Uninstall.exe\"","quiet":"\"C:\\Program Files\\7-Zip\\Uninstall.exe\" /S","icon":"C:\\Program Files\\7-Zip\\7zFM.exe","size":"5761","date":"","msi":false,"noRemove":false,"type":"win32","id":"hklm\\soft
+DONE

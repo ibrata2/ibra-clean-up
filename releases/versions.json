@@ -7,5 +7,6 @@
   {"version": "2.0.2", "commit": "7d98a0b8f40ae6d08555a7f538b5c062c88445c6", "latest": false},
   {"version": "2.0.3", "commit": "5a71fc82569034903822870d99796a189c9914c3", "latest": false},
   {"version": "2.1.0", "commit": "2cfa6f5327fb400a16230ecaf7898eb3958b08ec", "latest": false},
-  {"version": "2.1.1", "commit": "feca4cc7ca19da95fb1a7af877e4e6ad3525adfd", "latest": true}
+  {"version": "2.1.1", "commit": "feca4cc7ca19da95fb1a7af877e4e6ad3525adfd", "latest": false},
+  {"version": "2.1.2", "commit": "975759483c08869128eee018692956b598ad812e", "latest": true}
 ]

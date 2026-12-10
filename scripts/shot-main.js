@@ -77,6 +77,9 @@ app.on('browser-window-created', (_e, win) => {
     try {
       await wait(2500); console.log('TYPES', await js(`[typeof renderSettings, typeof renderInstaller, typeof placeStoreSlider, typeof ask, [...document.scripts].map(x=>x.src.split('/').pop()).join(',')].join(' ')`)); await shot('1-home-slider'); if (process.env.SHOT_PG) {
         await js(`S.isAdmin=true; go('programs')`); await wait(2500); await shot('p1-programs');
+        await js(`document.querySelector('[data-pg=measure]').click()`); await wait(3000); await shot('p1b-measured');
+        await js(`document.querySelector('[data-pgdet*="53f49750"]').click()`); await wait(3500); await shot('p1c-details');
+        await js(`document.querySelector('[data-pg=back]').click()`); await wait(800);
         await js(`document.querySelector('[data-pgun*="53f49750"]').click()`); await wait(600); await shot('p2-ask');
         await js(`document.querySelector('#modal [data-a=yes]').click()`); await wait(3500); await shot('p3-leftovers');
         await js(`document.querySelector('#main').scrollTop=9999`); await wait(400); await shot('p4-leftovers-bottom');

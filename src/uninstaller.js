@@ -764,6 +764,39 @@ module.exports = function registerUninstaller({ ipcMain, send, readJSON, writeJS
   }
 
   // ═════════════ IPC ═════════════
+  // ═════════════ قياس الحجم الحقيقي والقرص (قراءة فقط) ═════════════
+  const driveOf = (d) => { const m = /^([a-z]):/i.exec(String(d || '')); return m ? m[1].toUpperCase() + ':' : (String(d || '').startsWith('/') ? '/' : ''); };
+  const topOnly = (dirs) => { const ds = [...new Set(dirs)].sort((a, b) => a.length - b.length); return ds.filter((d, i) => !ds.slice(0, i).some((p) => under(d, p))); };
+  let measureToken = 0;
+  async function measure(ids) {
+    const my = ++measureToken;
+    const r = await listPrograms(); const map = new Map((r.programs || []).map((p) => [p.id, p]));
+    let done = 0;
+    for (const id of ids) {
+      if (my !== measureToken) return { ok: false, cancelled: true };
+      const p = map.get(id); done++;
+      if (!p) continue;
+      const dirs = topOnly((p.dirs || []).filter((d) => { try { return fs.statSync(d).isDirectory(); } catch { return false; } }));
+      let size = 0, files = 0; const drives = {};
+      for (const d of dirs) { const info = await dirInfo(d); size += info.size; files += info.files; const dv = driveOf(d); drives[dv] = (drives[dv] || 0) + info.size; }
+      send('un:measured', { id, size, files, drives, dirs, done, total: ids.length });
+    }
+    return { ok: true };
+  }
+  async function details(id) {
+    const sc = await scanLeftovers(id);
+    if (!sc.ok) return sc;
+    const folders = (sc.items || []).filter((x) => x.kind === 'folder');
+    const tops = new Set(topOnly(folders.map((f) => f.path)).map(winLow));
+    const list = folders.map((f) => ({ path: f.path, size: f.size || 0, files: f.files || 0, drive: driveOf(f.path), reason: f.reason, confidence: f.confidence, blocked: f.blocked, counted: tops.has(winLow(f.path)) }));
+    const drives = {}; let total = 0;
+    for (const f of list) if (f.counted) { total += f.size; drives[f.drive] = (drives[f.drive] || 0) + f.size; }
+    const other = (sc.items || []).filter((x) => x.kind !== 'folder');
+    const count = (k) => other.filter((x) => x.kind === k).length;
+    return { ok: true, folders: list.sort((a, b) => b.size - a.size), total, drives, reg: count('regkey') + count('regvalue'), services: count('service'), tasks: count('task'), shortcuts: count('shortcut') };
+  }
+  ipcMain.handle('un:measure', (_e, ids) => measure(ids || []).catch((e) => ({ ok: false, error: String(e.message || e) })));
+  ipcMain.handle('un:details', (_e, id) => details(id).catch((e) => ({ ok: false, error: String(e.message || e) })));
   ipcMain.handle('un:list', () => listPrograms().catch((e) => ({ ok: false, error: String(e.message || e), programs: [] })));
   ipcMain.handle('un:icons', (_e, ids) => icons(ids || []));
   ipcMain.handle('un:run', (_e, { id, quiet }) => runUninstall(id, quiet).catch((e) => ({ ok: false, error: String(e.message || e) })));

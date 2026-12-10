@@ -66,6 +66,13 @@ app.on('browser-window-created', (_e, win) => {
       await until(`S.pg.list`, 120000); await wait(3000); await shot('programs-list');
       L('PROGRAMS', await js(`return S.pg.list.length + ' ' + JSON.stringify(S.pg.list.slice(0,8).map(p=>[p.name,p.type,p.sizeBytes,p.canUninstall]))`));
       L('ICONS', await js(`return Object.keys(S.pg.icons).length`));
+      await step('programs-measure', `document.querySelector('[data-pg=measure]').click(); return 'clicked'`, 1000);
+      await until(`S.pg.mprog && S.pg.mprog.done >= S.pg.mprog.total`, 600000); await wait(1500); await shot('programs-measured');
+      L('MEASURED', await js(`return JSON.stringify(Object.entries(S.pg.meas).sort((a,b)=>b[1].size-a[1].size).slice(0,10).map(([k,v])=>[S.pg.list.find(p=>p.id===k).name, v.size, v.drives]))`));
+      await step('programs-details', `const p=S.pg.list.find(x=>/chrome/i.test(x.name))||S.pg.list[0]; document.querySelector('[data-pgdet="'+CSS.escape(p.id)+'"]').click(); return p.name`, 1000);
+      await until(`S.pg.det`, 180000); await wait(800); await shot('programs-details');
+      L('DETAILS', await js(`return JSON.stringify({total:S.pg.det.total, drives:S.pg.det.drives, folders:(S.pg.det.folders||[]).map(f=>[f.path,f.size,f.counted])})`));
+      await js(`document.querySelector('[data-pg=back]').click()`); await wait(800);
       await step('programs-force-scan', `const p=S.pg.list.find(x=>/7-zip/i.test(x.name))||S.pg.list[0]; S.pg.target=p; await pgScan(); return p.name+' items='+(S.pg.scan.items||[]).length+' ok='+S.pg.scan.ok+' '+(S.pg.scan.error||'')`, 1500);
       L('LEFTOVERS', await js(`return JSON.stringify((S.pg.scan.items||[]).slice(0,25).map(x=>[x.kind,x.confidence,x.reason,x.blocked||'',x.path,x.name||'']))`));
       await step('startup', `S.pg.step=null; S.pg.tab='startup'; S.pg.st=null; await renderPrograms(); return JSON.stringify(S.pg.st).slice(0,1500)`, 1500);

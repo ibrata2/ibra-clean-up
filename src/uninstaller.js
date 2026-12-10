@@ -776,7 +776,10 @@ module.exports = function registerUninstaller({ ipcMain, send, readJSON, writeJS
       if (my !== measureToken) return { ok: false, cancelled: true };
       const p = map.get(id); done++;
       if (!p) continue;
-      const dirs = topOnly((p.dirs || []).filter((d) => { try { return fs.statSync(d).isDirectory(); } catch { return false; } }));
+      // ما نحسب مجلدات ويندوز أو الجذور العامة (بعض البرامج أيقونتها داخل System32)
+      const winDir = process.env.SystemRoot || path.join(SYS, 'Windows');
+      const roots = [SYS, P.PF, P.PF86, P.PD, ENV.USERS].filter(Boolean).map(winLow);
+      const dirs = topOnly((p.dirs || []).filter((d) => !under(d, winDir) && !roots.includes(winLow(d)) && !/^[a-z]:\\?$/i.test(d)).filter((d) => { try { return fs.statSync(d).isDirectory(); } catch { return false; } }));
       let size = 0, files = 0; const drives = {};
       for (const d of dirs) { const info = await dirInfo(d); size += info.size; files += info.files; const dv = driveOf(d); drives[dv] = (drives[dv] || 0) + info.size; }
       send('un:measured', { id, size, files, drives, dirs, done, total: ids.length });

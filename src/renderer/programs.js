@@ -17,7 +17,7 @@ Object.assign(I18N.ar, {
   r_serviceDir: 'خدمة من مجلد البرنامج', r_serviceBroken: 'خدمة مكسورة', r_taskDir: 'مهمة من مجلد البرنامج', r_taskBroken: 'مهمة مكسورة',
   b_other: 'يخص برنامج ثاني', b_protected: 'مجلد نظام', b_outside: 'خارج الأماكن المسموحة',
   stD: 'البرامج اللي تشتغل ويا ويندوز. الإيقاف بنفس طريقة مدير المهام — ما ينحذف شي، وترجّعه بضغطة.', stOn: 'شغّال', stOff: 'موقوف', stUser: 'لك بس', stMachine: 'لكل المستخدمين',
-  stBroken: 'ملفه ما موجود', stPrinter: 'طابعة — خليه شغّال', stNone: 'ما أكو برامج تشتغل ويا ويندوز.', stCount: (on, all) => `${on} شغّال من ${all}`, stNeedAdmin: 'يحتاج صلاحيات المسؤول',
+  stBroken: 'ملفه ما موجود', stPrinter: 'طابعة — خليه شغّال', stNone: 'ما أكو برامج تشتغل ويا ويندوز.', stCount: (on, all) => `${on} شغّال من ${all}`, stNeedAdmin: 'يحتاج صلاحيات المسؤول', stCore: 'أساسي لويندوز — مقفل',
   kindStOff: 'إيقاف تشغيل تلقائي', kindStOn: 'تفعيل تشغيل تلقائي',
 });
 Object.assign(I18N.en, {
@@ -36,7 +36,7 @@ Object.assign(I18N.en, {
   r_serviceDir: 'Service from program folder', r_serviceBroken: 'Broken service', r_taskDir: 'Task from program folder', r_taskBroken: 'Broken task',
   b_other: 'Belongs to another program', b_protected: 'System folder', b_outside: 'Outside allowed places',
   stD: 'Programs that start with Windows. Disabling works like Task Manager — nothing is deleted, and you can turn it back on with one click.', stOn: 'On', stOff: 'Off', stUser: 'Just you', stMachine: 'All users',
-  stBroken: 'File missing', stPrinter: 'Printer — keep it on', stNone: 'No startup programs.', stCount: (on, all) => `${on} of ${all} on`, stNeedAdmin: 'Needs administrator',
+  stBroken: 'File missing', stPrinter: 'Printer — keep it on', stNone: 'No startup programs.', stCount: (on, all) => `${on} of ${all} on`, stNeedAdmin: 'Needs administrator', stCore: 'Core Windows — locked',
   kindStOff: 'Disabled startup item', kindStOn: 'Enabled startup item',
 });
 
@@ -122,11 +122,12 @@ async function startupHTML() {
   return `<p class="muted" style="margin:0 0 12px">${t('stD')} <b class="ltr">${t('stCount', on, r.items.length)}</b></p>
     <div class="card" style="padding:6px"><div class="list">${r.items.map((x) => {
       const isPr = printer.test(`${x.name} ${x.company} ${x.desc}`);
-      const locked = x.hive === 'HKLM' && !S.isAdmin;
+      const core = /^(SecurityHealth|WindowsDefender|RtkAudUService|ctfmon)$/i.test(x.name) || (/^Microsoft/i.test(x.company || '') && /\\windows\\system32\\/i.test(x.file || ''));
+      const locked = core || (x.hive === 'HKLM' && !S.isAdmin);
       return `<div class="li" style="grid-template-columns:minmax(0,1fr) auto auto;cursor:default;${x.enabled ? '' : 'opacity:.7'}">
         <div style="min-width:0"><div class="nm">${esc(x.desc || x.name.replace(/\.lnk$/i, ''))} ${x.desc && x.desc !== x.name ? `<span class="dim" style="font-weight:400;font-size:12px">(${esc(x.name)})</span>` : ''}</div>
           <div class="pth" title="${esc(x.command)}">${esc(x.command)}</div>
-          <div class="row" style="gap:6px;margin-top:3px">${x.company ? `<span class="dim" style="font-size:11.5px">${esc(x.company)}</span>` : ''}<span class="chip admin" style="font-size:10px">${x.scope === 'user' ? t('stUser') : t('stMachine')}</span>${x.broken ? `<span class="chip review" style="font-size:10px">${t('stBroken')}</span>` : ''}${isPr ? `<span class="chip safe" style="font-size:10px">${t('stPrinter')}</span>` : ''}</div></div>
+          <div class="row" style="gap:6px;margin-top:3px">${x.company ? `<span class="dim" style="font-size:11.5px">${esc(x.company)}</span>` : ''}<span class="chip admin" style="font-size:10px">${x.scope === 'user' ? t('stUser') : t('stMachine')}</span>${x.broken ? `<span class="chip review" style="font-size:10px">${t('stBroken')}</span>` : ''}${isPr ? `<span class="chip safe" style="font-size:10px">${t('stPrinter')}</span>` : ''}${core ? `<span class="chip safe" style="font-size:10px">${t('stCore')}</span>` : ''}</div></div>
         <span class="chip ${x.enabled ? 'safe' : 'admin'}">${x.enabled ? t('stOn') : t('stOff')}</span>
         <button class="btn sm ${x.enabled ? '' : 'primary'}" data-stset="${esc(x.id)}" data-en="${x.enabled ? 0 : 1}" ${locked ? `disabled title="${t('stNeedAdmin')}"` : ''}>${icon('power')}${x.enabled ? t('stOff') : t('stOn')}</button></div>`;
     }).join('') || `<div class="empty">${t('stNone')}</div>`}</div></div>`;

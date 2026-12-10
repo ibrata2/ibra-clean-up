@@ -10,7 +10,7 @@ const BLOCK = new Set(['junk:clean', 'junk:prevent', 'junk:preventUndo', 'delete
   'msi:move', 'msi:delete', 'msi:restore', 'msi:purge', 'msi:exclude', 'msi:pickBackupDir', 'msi:export', 'msi:openLocation',
   'sys:hibernate', 'sys:shadowsKeepNewest', 'sys:shadowsLimit', 'sys:shadowsRestoreLimit', 'sys:winsxsCleanup', 'sys:windowsOld', 'sys:emptyRecycle', 'sys:revert',
   'un:run', 'un:remove', 'un:restore', 'un:openRecycle', 'un:openRegedit', 'update:download', 'update:install', 'update:openPage',
-  'st:set', 'shell:openFolder', 'shell:openFile', 'shell:external', 'dialog:pickFolder']);
+  'shell:openFolder', 'shell:openFile', 'shell:external', 'dialog:pickFolder']);
 const { app, ipcMain } = require('electron');
 const orig = ipcMain.handle.bind(ipcMain);
 ipcMain.handle = (ch, fn) => orig(ch, async (e, ...args) => {
@@ -69,6 +69,8 @@ app.on('browser-window-created', (_e, win) => {
       await step('programs-force-scan', `const p=S.pg.list.find(x=>/7-zip/i.test(x.name))||S.pg.list[0]; S.pg.target=p; await pgScan(); return p.name+' items='+(S.pg.scan.items||[]).length+' ok='+S.pg.scan.ok+' '+(S.pg.scan.error||'')`, 1500);
       L('LEFTOVERS', await js(`return JSON.stringify((S.pg.scan.items||[]).slice(0,25).map(x=>[x.kind,x.confidence,x.reason,x.blocked||'',x.path,x.name||'']))`));
       await step('startup', `S.pg.step=null; S.pg.tab='startup'; S.pg.st=null; await renderPrograms(); return JSON.stringify(S.pg.st).slice(0,1500)`, 1500);
+      // تجربة الإيقاف والتشغيل فعلياً (جهاز GitHub مؤقت) — يرجع مثل ما جان
+      L('ST-TOGGLE', await js(`const r0=await api.stList(); const it=r0.items.find(x=>x.enabled && !/SecurityHealth/i.test(x.name)); if(!it) return 'no item'; const a=await api.stSet({id:it.id,enable:false}); const r1=await api.stList(); const off=r1.items.find(x=>x.id===it.id).enabled; const b=await api.stSet({id:it.id,enable:true}); const r2=await api.stList(); const on=r2.items.find(x=>x.id===it.id).enabled; return JSON.stringify({name:it.name,a,b,afterOff:off,afterOn:on})`));
       await step('startup-toggle-blocked', `const b=document.querySelector('[data-stset]'); if(!b) return 'none'; b.click(); return 'clicked'`, 2000);
       await step('settings', `go('settings'); return 'ok'`, 2500);
       L('SETTINGS-TEXT', await js(`return document.querySelector('#v-settings').innerText.slice(0,1500)`));

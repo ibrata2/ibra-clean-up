@@ -66,7 +66,7 @@ app.on('browser-window-created', (_e, win) => {
       await until(`S.pg.list`, 120000); await wait(3000); await shot('programs-list');
       L('PROGRAMS', await js(`return S.pg.list.length + ' ' + JSON.stringify(S.pg.list.slice(0,8).map(p=>[p.name,p.type,p.sizeBytes,p.canUninstall]))`));
       L('ICONS', await js(`return Object.keys(S.pg.icons).length`));
-      await step('programs-force-scan', `const p=S.pg.list.find(x=>/7-zip|notepad\+\+|git/i.test(x.name))||S.pg.list[0]; S.pg.target=p; await pgScan(); return p.name+' items='+(S.pg.scan.items||[]).length+' ok='+S.pg.scan.ok+' '+(S.pg.scan.error||'')`, 1500);
+      await step('programs-force-scan', `const p=S.pg.list.find(x=>/7-zip/i.test(x.name))||S.pg.list[0]; S.pg.target=p; await pgScan(); return p.name+' items='+(S.pg.scan.items||[]).length+' ok='+S.pg.scan.ok+' '+(S.pg.scan.error||'')`, 1500);
       L('LEFTOVERS', await js(`return JSON.stringify((S.pg.scan.items||[]).slice(0,25).map(x=>[x.kind,x.confidence,x.reason,x.blocked||'',x.path,x.name||'']))`));
       await step('startup', `S.pg.step=null; S.pg.tab='startup'; S.pg.st=null; await renderPrograms(); return JSON.stringify(S.pg.st).slice(0,1500)`, 1500);
       await step('startup-toggle-blocked', `const b=document.querySelector('[data-stset]'); if(!b) return 'none'; b.click(); return 'clicked'`, 2000);

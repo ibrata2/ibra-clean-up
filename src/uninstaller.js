@@ -420,7 +420,11 @@ module.exports = function registerUninstaller({ ipcMain, send, readJSON, writeJS
       let f = iconPath(p.icon);
       if (!f || !fs.existsSync(f)) { const ex = exeFromCommand(p.uninstall); f = ex && fs.existsSync(ex) && !/msiexec/i.test(ex) ? ex : ''; }
       if (!f) continue;
-      try { const img = await app.getFileIcon(f, { size: 'normal' }); if (!img.isEmpty()) out[id] = img.toDataURL(); } catch { }
+      try {
+        // ملفات .ico و .png نقرأها مباشرة (getFileIcon يرجع أيقونة ملف عامة لها)
+        if (/\.(ico|png)$/i.test(f)) { const ni = require('electron').nativeImage.createFromPath(f); if (!ni.isEmpty()) { out[id] = ni.resize({ width: 32, height: 32, quality: 'best' }).toDataURL(); continue; } }
+        const img = await app.getFileIcon(f, { size: 'normal' }); if (!img.isEmpty()) out[id] = img.toDataURL();
+      } catch { }
     }
     return out;
   }

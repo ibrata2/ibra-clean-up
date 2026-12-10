@@ -53,7 +53,7 @@ async function loadPrograms(force) {
   const ids = S.pg.list.filter((p) => p.type !== 'appx' && !S.pg.icons[p.id]).map((p) => p.id);
   for (let i = 0; i < ids.length; i += 60) {
     Object.assign(S.pg.icons, await api.unIcons(ids.slice(i, i + 60)));
-    $$('#v-programs img[data-ico]').forEach((im) => { const u = S.pg.icons[im.dataset.ico]; if (u && !im.src.startsWith('data:')) { im.src = u; im.style.opacity = 1; } });
+    $$('#v-programs img[data-ico]').forEach((im) => { const u = S.pg.icons[im.dataset.ico]; if (u && im.dataset.has !== '1') { im.src = u; im.style.opacity = 1; im.dataset.has = '1'; } });
   }
 }
 
@@ -73,8 +73,8 @@ function pgListHTML() {
       <span class="dim">${t('pgCount', list.length)}</span></div>
     ${S.pg.err ? `<div class="card" style="color:var(--review)">⚠️ ${esc(S.pg.err)}</div>` : ''}
     <div class="card" style="padding:6px"><div class="list" id="pgRows">${list.map((p) => `<div class="li" style="grid-template-columns:34px minmax(0,1fr) 90px 92px auto;cursor:default">
-      <img data-ico="${esc(p.id)}" src="${S.pg.icons[p.id] || PG_FALLBACK}" style="width:28px;height:28px;object-fit:contain;opacity:${S.pg.icons[p.id] ? 1 : .55}" alt="">
-      <div style="min-width:0"><div class="nm">${esc(p.name)} ${p.type === 'appx' ? `<span class="chip safe" style="font-size:10px">${t('pgStore')}</span>` : ''}</div><div class="pth">${esc([p.publisher, p.version].filter(Boolean).join(' • '))}</div></div>
+      <img data-ico="${esc(p.id)}" data-has="${S.pg.icons[p.id] ? 1 : 0}" src="${S.pg.icons[p.id] || PG_FALLBACK}" style="width:28px;height:28px;object-fit:contain;opacity:${S.pg.icons[p.id] ? 1 : .55}" alt="">
+      <div style="min-width:0"><div class="nm"><bdi>${esc(p.name)}</bdi> ${p.type === 'appx' ? `<span class="chip safe" style="font-size:10px">${t('pgStore')}</span>` : ''}</div><div class="pth">${esc([p.publisher, p.version].filter(Boolean).join(' • '))}</div></div>
       <div class="sz">${p.sizeBytes ? fmt(p.sizeBytes) : ''}</div>
       <div class="dim ltr" style="font-size:12px;text-align:center">${pgDate(p.date)}</div>
       <div class="row" style="gap:6px;justify-content:flex-end">${p.canUninstall ? `<button class="btn sm danger" data-pgun="${esc(p.id)}">${icon('trash')}${t('pgUninstall')}</button>` : `<button class="btn sm" data-pgforce="${esc(p.id)}">${t('pgForce')}</button>`}</div>
@@ -125,7 +125,7 @@ async function startupHTML() {
       const core = /^(SecurityHealth|WindowsDefender|RtkAudUService|ctfmon)$/i.test(x.name) || (/^Microsoft/i.test(x.company || '') && /\\windows\\system32\\/i.test(x.file || ''));
       const locked = core || (x.hive === 'HKLM' && !S.isAdmin);
       return `<div class="li" style="grid-template-columns:minmax(0,1fr) auto auto;cursor:default;${x.enabled ? '' : 'opacity:.7'}">
-        <div style="min-width:0"><div class="nm">${esc(x.desc || x.name.replace(/\.lnk$/i, ''))} ${x.desc && x.desc !== x.name ? `<span class="dim" style="font-weight:400;font-size:12px">(${esc(x.name)})</span>` : ''}</div>
+        <div style="min-width:0"><div class="nm"><bdi>${esc(x.desc || x.name.replace(/\.lnk$/i, ''))}</bdi> ${x.desc && x.desc !== x.name ? `<span class="dim" style="font-weight:400;font-size:12px">(${esc(x.name)})</span>` : ''}</div>
           <div class="pth" title="${esc(x.command)}">${esc(x.command)}</div>
           <div class="row" style="gap:6px;margin-top:3px">${x.company ? `<span class="dim" style="font-size:11.5px">${esc(x.company)}</span>` : ''}<span class="chip admin" style="font-size:10px">${x.scope === 'user' ? t('stUser') : t('stMachine')}</span>${x.broken ? `<span class="chip review" style="font-size:10px">${t('stBroken')}</span>` : ''}${isPr ? `<span class="chip safe" style="font-size:10px">${t('stPrinter')}</span>` : ''}${core ? `<span class="chip safe" style="font-size:10px">${t('stCore')}</span>` : ''}</div></div>
         <span class="chip ${x.enabled ? 'safe' : 'admin'}">${x.enabled ? t('stOn') : t('stOff')}</span>
